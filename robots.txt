@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spchemic.github.io/sitemap.xml
