@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>삼포화학공업(주) | 고기능 고무 배합 · 컴파운드 전문기업</title>
+  <meta name="description" content="1989년 창립 삼포화학공업(주) — 천연고무, 합성고무(CMB/FMB), NBR, EPDM, FKM 불소고무, H-NBR, 자동차부품 및 특수고무 배합 전문기업" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --ink-3: #64748b;
+      --line: rgba(15, 23, 42, 0.1);
+      --brand: #0b2545;
+      --accent: #1d63ed;
+      --accent-soft: rgba(29, 99, 237, 0.1);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --hero-bg: linear-gradient(135deg, #09182c 0%, #102a4c 55%, #163b6b 100%);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1018;
+        --surface: #131b27;
+        --surface-2: #1b2636;
+        --ink: #f1f5f9;
+        --ink-2: #cbd5e1;
+        --ink-3: #94a3b8;
+        --line: rgba(241, 245, 249, 0.1);
+        --brand: #60a5fa;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --gold: #f59e0b;
+        --gold-soft: rgba(245, 158, 11, 0.16);
+        --hero-bg: linear-gradient(135deg, #060d18 0%, #0d1f3a 55%, #122c52 100%);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      line-height: 1.6;
+      padding-bottom: 32px;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .topbar { background: rgba(11, 16, 24, 0.86); }
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand small {
+      display: none;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 760px) {
+      .brand small { display: block; }
+      .nav-cta { display: inline-flex; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 14px; padding: 7px 12px; }
+    }
+
+    .hero {
+      background: var(--hero-bg);
+      color: #f8fafc;
+      padding: 40px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero { padding: 64px 0 54px; }
+      .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 36px; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #f8fafc; border-color: rgba(255, 255, 255, 0.22); }
+
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-visual svg { width: 100%; height: auto; max-height: 170px; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .stat-label { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+
+    section.block {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head { margin-bottom: 22px; }
+    .sec-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .sec-title { font-size: clamp(21px, 3.5vw, 28px); font-weight: 800; letter-spacing: -0.025em; }
+    .sec-desc { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 820px) {
+      .about-grid { grid-template-columns: 1fr 1.15fr; gap: 28px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .ceo-quote {
+      font-size: 15px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ceo-quote strong { color: var(--ink); }
+
+    .ceo-sign {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .ceo-sign b { font-size: 16px; color: var(--ink); }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      align-items: baseline;
+    }
+
+    .tl-year { font-weight: 800; font-size: 15px; color: var(--accent); }
+    .tl-text { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .tl-date { font-size: 12px; color: var(--ink-3); margin-right: 6px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prod-code { font-size: 19px; font-weight: 800; color: var(--brand); }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge.special { background: var(--gold-soft); color: var(--gold); }
+    .prod-desc { font-size: 13.5px; color: var(--ink-2); flex: 1; }
+    .prod-use { font-size: 12.5px; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--line); }
+    .prod-use b { color: var(--ink); }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 720px) { .cap-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+
+    .cap-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cap-num { font-size: 11px; color: var(--accent); font-weight: 700; }
+    .cap-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .cap-sub { font-size: 12px; color: var(--ink-3); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 820px) { .contact-grid { grid-template-columns: 1.05fr 0.95fr; gap: 24px; } }
+
+    .info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .info-row { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .info-row span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; }
+    .info-row strong, .info-row a { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .map-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .link-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-group textarea { min-height: 92px; resize: vertical; }
+
+    footer { padding: 28px 0 12px; font-size: 12.5px; color: var(--ink-3); }
+    .footer-inner { display: flex; flex-direction: column; gap: 6px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1D63ED"/>
+          <circle cx="16" cy="16" r="8.5" stroke="#FFFFFF" stroke-width="3.2"/>
+          <circle cx="16" cy="16" r="2.8" fill="#93C5FD"/>
+        </svg>
+        <span>
+          삼포화학공업(주)
+          <small>SAMPO CHEMICAL IND. CO., LTD.</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">회사소개</a>
+        <a href="#products">제품·배합</a>
+        <a href="#quality">설비·품질</a>
+        <a href="#contact">오시는길</a>
+      </nav>
+      <a href="tel:032-817-0652" class="nav-cta">📞 032-817-0652</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">SINCE 1989 · 남동국가산업단지 고무 배합 전문</div>
+            <h1>37년 장인정신으로 완성하는<br />고기능 고무 컴파운드</h1>
+            <p>
+              삼포화학공업(주)는 천연고무·합성고무(CMB/FMB)부터 자동차 부품, 전선피복,
+              특수불소고무(FKM)까지 연간 5,000톤 규모로 생산하는 고무 배합 전문기업입니다.
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn btn-primary">배합 라인업 보기</a>
+              <a href="#contact" class="btn btn-ghost">견적·기술 문의</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 170" fill="none">
+              <rect x="8" y="14" width="128" height="92" rx="10" fill="#1E3A5F" stroke="#60A5FA" stroke-opacity="0.4"/>
+              <rect x="20" y="26" width="128" height="92" rx="10" fill="#162E4D" stroke="#93C5FD" stroke-opacity="0.4"/>
+              <rect x="32" y="38" width="128" height="92" rx="10" fill="#0F172A" stroke="#3B82F6" stroke-width="1.5"/>
+              <text x="48" y="66" fill="#93C5FD" font-size="11" font-weight="700">CMB / FMB SHEET</text>
+              <text x="48" y="88" fill="#E2E8F0" font-size="13" font-weight="700">CUSTOM COMPOUND</text>
+              <line x1="48" y1="104" x2="140" y2="104" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="235" cy="86" r="46" stroke="#38BDF8" stroke-width="11"/>
+              <circle cx="235" cy="86" r="24" stroke="#93C5FD" stroke-width="6" stroke-opacity="0.8"/>
+              <circle cx="268" cy="48" r="18" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.9"/>
+              <text x="196" y="152" fill="#94A3B8" font-size="11" font-weight="600">O-RING · SEAL · HOSE · CABLE</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-num">1989</div>
+            <div class="stat-label">창립 이래 고무 외길</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">5,000t+</div>
+            <div class="stat-label">연간 고무제품 생산</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">IATF · SQ</div>
+            <div class="stat-label">자동차 품질경영 인증</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">R&amp;D Lab</div>
+            <div class="stat-label">기업부설연구소 보유</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">About &amp; History</div>
+          <h2 class="sec-title">신뢰로 이어온 삼포화학공업의 발자취</h2>
+          <p class="sec-desc">축적된 배합 노하우와 엄격한 품질관리로 고객사와 함께 성장합니다.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <div class="ceo-quote">
+              <p>안녕하십니까.</p>
+              <p>
+                저희 삼포화학공업(주)는 <strong>1989년 창립 이래 고무 분야 한 우물만 판 전문기업</strong>으로,
+                장인정신을 바탕으로 연간 5,000톤 가량의 고무제품을 생산하고 있습니다.
+              </p>
+              <p>
+                <strong>천연고무·합성고무</strong>에서부터 <strong>자동차부품, 전선피복, 특수고무</strong>까지
+                다양한 생산 라인과 기업부설연구소의 배합 기술을 바탕으로 고객 여러분의 만족을 극대화하겠습니다.
+              </p>
+              <p>고객 만족을 최우선으로 여기며 항상 최선을 다하는 기업이 되겠습니다. 감사합니다.</p>
+            </div>
+            <div class="ceo-sign">
+              <span>대표이사</span>
+              <b>이홍규</b>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="timeline">
+              <div class="tl-item"><span class="tl-year">2017</span><span class="tl-text"><span class="tl-date">12.31</span>기업부설연구소 증설</span></div>
+              <div class="tl-item"><span class="tl-year">2016</span><span class="tl-text"><span class="tl-date">08.10</span>공장 부지 증설</span></div>
+              <div class="tl-item"><span class="tl-year">2012</span><span class="tl-text"><span class="tl-date">03.22</span>기업부설연구소 설립 (한국산업기술진흥협회)</span></div>
+              <div class="tl-item"><span class="tl-year">2011</span><span class="tl-text"><span class="tl-date">11.14</span>인천광역시 비전기업 선정</span></div>
+              <div class="tl-item"><span class="tl-year">2007</span><span class="tl-text"><span class="tl-date">12.27</span>경영혁신형 중소기업 인증 (중소기업청)</span></div>
+              <div class="tl-item"><span class="tl-year">2007</span><span class="tl-text"><span class="tl-date">06.24</span>TS 16949 인증 (현 IATF 16949)</span></div>
+              <div class="tl-item"><span class="tl-year">2006</span><span class="tl-text"><span class="tl-date">06.01</span>남동공단 152B 10L 현 위치 이주</span></div>
+              <div class="tl-item"><span class="tl-year">2005</span><span class="tl-text"><span class="tl-date">05.02</span>삼포화학공업 주식회사 법인 전환</span></div>
+              <div class="tl-item"><span class="tl-year">2001</span><span class="tl-text"><span class="tl-date">04.06</span>ISO 9002 (IAF) 인증</span></div>
+              <div class="tl-item"><span class="tl-year">2000</span><span class="tl-text"><span class="tl-date">06.07</span>현대·기아 SQ마크 인증</span></div>
+              <div class="tl-item"><span class="tl-year">1995</span><span class="tl-text"><span class="tl-date">05.30</span>인천 남동공단 이주</span></div>
+              <div class="tl-item"><span class="tl-year">1989</span><span class="tl-text"><span class="tl-date">10.01</span>삼포화학 설립 (경기도 부천시)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Products &amp; Compounds</div>
+          <h2 class="sec-title">고무 배합 · 컴파운드 제품군</h2>
+          <p class="sec-desc">용도와 요구 물성에 맞춘 CMB·FMB 및 범용·특수 고무 배합을 제공합니다.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="제품 분류">
+          <button class="tab-btn active" data-prod-cat="all">전체 보기</button>
+          <button class="tab-btn" data-prod-cat="compound">CMB · FMB</button>
+          <button class="tab-btn" data-prod-cat="general">범용 (NR·SBR·BR)</button>
+          <button class="tab-btn" data-prod-cat="functional">기능성 (NBR·EPDM)</button>
+          <button class="tab-btn" data-prod-cat="special">특수고무 (FKM 등)</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="prod-card" data-cat="compound">
+            <div class="prod-top">
+              <span class="prod-code">CMB / FMB</span>
+              <span class="badge">맞춤 배합</span>
+            </div>
+            <p class="prod-desc">
+              축적된 배합 노하우로 고객사 요구 물성에 맞춘 다양한 고무 Compound 및 CMB, FMB 형태의 천연·합성·특수고무를 안정적으로 공급합니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 자동차 부품 · 공업용 부품 · 고무 패킹</div>
+          </article>
+
+          <article class="prod-card" data-cat="functional">
+            <div class="prod-top">
+              <span class="prod-code">NBR</span>
+              <span class="badge">내유성</span>
+            </div>
+            <p class="prod-desc">
+              내유성이 뛰어나 오일 접촉 환경의 고무제품에 가장 널리 쓰입니다. AN 함량에 따라 내유성 조절이 가능하며 용도별 다양한 사양을 제공합니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 자동차 부품 · 내유성 고무호스 · 작업화</div>
+          </article>
+
+          <article class="prod-card" data-cat="functional">
+            <div class="prod-top">
+              <span class="prod-code">EPDM</span>
+              <span class="badge">내열 · 내오존</span>
+            </div>
+            <p class="prod-desc">
+              내열성·내오존성·내약품성이 탁월한 고기능성 합성고무입니다. 비중이 낮고 고충진 배합이 가능해 경제성과 내후성이 모두 우수합니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 절연전선 · O-RING · 자동차 범퍼 충격방지재</div>
+          </article>
+
+          <article class="prod-card" data-cat="general">
+            <div class="prod-top">
+              <span class="prod-code">NR / SBR / BR</span>
+              <span class="badge">범용고무</span>
+            </div>
+            <p class="prod-desc">
+              점착성과 가공성이 뛰어난 천연고무(NR), 범용성이 넓은 SBR, 타 고무와 블렌드해 탄성과 내마모성을 높이는 BR 배합을 제공합니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 타이어 · 공기 스프링 · 신발 · 일반 공업제품</div>
+          </article>
+
+          <article class="prod-card" data-cat="special">
+            <div class="prod-top">
+              <span class="prod-code">FKM (불소고무)</span>
+              <span class="badge special">고내열 · 내화학</span>
+            </div>
+            <p class="prod-desc">
+              불소 함유 고분자 합성고무로 극한의 내열성과 기름·석유·화학약품에 대한 저항성이 매우 우수합니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 정밀 씰 · O-RING · 항공·산업용 패킹</div>
+          </article>
+
+          <article class="prod-card" data-cat="special">
+            <div class="prod-top">
+              <span class="prod-code">H-NBR</span>
+              <span class="badge special">고강도 · 내유</span>
+            </div>
+            <p class="prod-desc">
+              NBR에 수소를 첨가해 이중결합량을 줄여 내열성, 내가스투과성, 내유성 및 기계적 강도를 한층 끌어올린 고성능 고무입니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 에어 컴프레서 · 연료계통 O-RING · Sealing</div>
+          </article>
+
+          <article class="prod-card" data-cat="special">
+            <div class="prod-top">
+              <span class="prod-code">ACM (Acrylic)</span>
+              <span class="badge special">내열 · 내유</span>
+            </div>
+            <p class="prod-desc">
+              우수한 내열성과 높은 내오존·내산소성을 갖추고 산업용 오일에 대한 저항성이 뛰어납니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 고온 오일 환경 O-RING · Lip-seal · 가스켓</div>
+          </article>
+
+          <article class="prod-card" data-cat="special">
+            <div class="prod-top">
+              <span class="prod-code">CR · VMQ (실리콘)</span>
+              <span class="badge special">내후 · 초내열한</span>
+            </div>
+            <p class="prod-desc">
+              CR은 내후성·내연소성·금속 접착성이 우수하며, VMQ(실리콘)는 고도의 내열성과 내한성을 겸비한 특수소재입니다.
+            </p>
+            <div class="prod-use"><b>적용</b> 전선피복 · 호스 · 초내열/내한 패킹·가스켓</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quality" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Facility &amp; Quality</div>
+          <h2 class="sec-title">생산설비 · 실험기기 · 품질인증</h2>
+          <p class="sec-desc">전용 배합 라인과 기업부설연구소 정밀 시험장비로 일관된 품질을 검증합니다.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="설비 및 인증 분류">
+          <button class="tab-btn active" data-cap-cat="facility">생산설비 (8)</button>
+          <button class="tab-btn" data-cap-cat="lab">실험기기 (8)</button>
+          <button class="tab-btn" data-cap-cat="cert">품질인증 (6)</button>
+        </div>
+
+        <div class="cap-grid" id="capFacility">
+          <div class="cap-item"><span class="cap-num">EQ-01</span><div class="cap-name">Banbury Mixer</div><div class="cap-sub">대용량 밀폐식 혼련</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-02</span><div class="cap-name">Kneader Mixer</div><div class="cap-sub">정밀 컴파운드 배합</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-03</span><div class="cap-name">Kneader (Color 전용)</div><div class="cap-sub">컬러·오염 방지 전용 라인</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-04</span><div class="cap-name">Mixing Roll</div><div class="cap-sub">균일 분산 및 시트 성형</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-05</span><div class="cap-name">Ribbon Batch Off</div><div class="cap-sub">리본형 냉각·적재</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-06</span><div class="cap-name">Batch Off Machine</div><div class="cap-sub">시트 연속 냉각·커팅</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-07</span><div class="cap-name">Calender</div><div class="cap-sub">정밀 두께 시트 압연</div></div>
+          <div class="cap-item"><span class="cap-num">EQ-08</span><div class="cap-name">특수배합실</div><div class="cap-sub">FKM·고기능 소재 전용 구역</div></div>
+        </div>
+
+        <div class="cap-grid hidden" id="capLab">
+          <div class="cap-item"><span class="cap-num">LAB-01</span><div class="cap-name">Rheometer</div><div class="cap-sub">가황 특성·토크 곡선 측정</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-02</span><div class="cap-name">Mooney Viscometer</div><div class="cap-sub">점도·스코치 안정성 평가</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-03</span><div class="cap-name">인장시험기</div><div class="cap-sub">인장강도·신율 물성 시험</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-04</span><div class="cap-name">노화시험기</div><div class="cap-sub">열노화 내구성 검증</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-05</span><div class="cap-name">노화시험기 (고온전용)</div><div class="cap-sub">특수고무 고온 열안정성</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-06</span><div class="cap-name">오존시험기</div><div class="cap-sub">내오존·크랙 저항성 평가</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-07</span><div class="cap-name">수분측정기</div><div class="cap-sub">원재료·배합물 수분 관리</div></div>
+          <div class="cap-item"><span class="cap-num">LAB-08</span><div class="cap-name">기업부설연구소</div><div class="cap-sub">신규 배합 개발 및 품질 검증</div></div>
+        </div>
+
+        <div class="cap-grid hidden" id="capCert">
+          <div class="cap-item"><span class="cap-num">CERT-01</span><div class="cap-name">현대·기아 SQ 인증</div><div class="cap-sub">자동차 부품 공급품질 인증</div></div>
+          <div class="cap-item"><span class="cap-num">CERT-02</span><div class="cap-name">IATF 16949 (국문)</div><div class="cap-sub">글로벌 자동차 품질경영시스템</div></div>
+          <div class="cap-item"><span class="cap-num">CERT-03</span><div class="cap-name">IATF 16949 (영문)</div><div class="cap-sub">국제 자동차 산업 표준 인증</div></div>
+          <div class="cap-item"><span class="cap-num">CERT-04</span><div class="cap-name">비전기업 인증서</div><div class="cap-sub">인천광역시장 선정</div></div>
+          <div class="cap-item"><span class="cap-num">CERT-05</span><div class="cap-name">기업부설연구소 인정서</div><div class="cap-sub">한국산업기술진흥협회</div></div>
+          <div class="cap-item"><span class="cap-num">CERT-06</span><div class="cap-name">경영혁신형 인증서</div><div class="cap-sub">중소기업청 MAIN-BIZ</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">Location &amp; Contact</div>
+          <h2 class="sec-title">오시는 길 · 견적 및 기술 문의</h2>
+          <p class="sec-desc">인천 남동국가산업단지에 위치해 있으며, 전화·메일로 빠르게 상담해 드립니다.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <div class="info-list">
+              <div class="info-row">
+                <span>본사 · 공장 주소</span>
+                <strong>인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</strong>
+              </div>
+              <div class="info-row">
+                <span>대표전화 / FAX</span>
+                <a href="tel:032-817-0652">032-817-0652 &nbsp;·&nbsp; FAX 032-817-0655</a>
+              </div>
+              <div class="info-row">
+                <span>이메일</span>
+                <a href="mailto:spchemic@gmail.com">spchemic@gmail.com</a>
+              </div>
+            </div>
+
+            <iframe
+              class="map-frame"
+              title="삼포화학공업(주) 위치 지도"
+              src="https://maps.google.com/maps?q=37.390809,126.696600&hl=ko&z=15&output=embed"
+              loading="lazy">
+            </iframe>
+
+            <div class="map-links">
+              <a class="link-chip" href="https://map.kakao.com/link/map/삼포화학공업(주),37.390809,126.696600" target="_blank" rel="noopener">카카오맵으로 보기</a>
+              <a class="link-chip" href="https://maps.google.com/?q=37.390809,126.696600" target="_blank" rel="noopener">구글 지도로 보기</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">빠른 배합 · 견적 문의</h3>
+            <div class="form-group">
+              <label for="inqCompany">업체명 / 담당자</label>
+              <input id="inqCompany" type="text" placeholder="예: ○○정밀 홍길동 과장" />
+            </div>
+            <div class="form-group">
+              <label for="inqMaterial">관심 고무 재질</label>
+              <select id="inqMaterial">
+                <option value="NBR">NBR (내유성)</option>
+                <option value="EPDM">EPDM (내열·내오존)</option>
+                <option value="FKM">FKM 불소고무</option>
+                <option value="H-NBR">H-NBR</option>
+                <option value="NR/SBR/BR">NR / SBR / BR</option>
+                <option value="CR/ACM/VMQ">CR · ACM · VMQ(실리콘)</option>
+                <option value="기타 맞춤 배합">기타 맞춤 컴파운드</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inqNote">요구 물성 / 문의 내용</label>
+              <textarea id="inqNote" placeholder="경도, 용도, 예상 물량 등을 간단히 적어주세요."></textarea>
+            </div>
+            <button type="button" id="sendMailBtn" class="btn btn-primary" style="width:100%;">이메일로 문의 보내기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>삼포화학공업(주)</strong> &nbsp;|&nbsp; 대표자 : 이홍규 &nbsp;|&nbsp; 인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</div>
+      <div>TEL : 032-817-0652 &nbsp;|&nbsp; FAX : 032-817-0655 &nbsp;|&nbsp; spchemic@gmail.com</div>
+      <div>© SAMPO CHEMICAL IND. CO., LTD. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const prodBtns = document.querySelectorAll('[data-prod-cat]');
+    const prodCards = document.querySelectorAll('.prod-card');
+    prodBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        prodBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.prodCat;
+        prodCards.forEach(card => {
+          card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    const capBtns = document.querySelectorAll('[data-cap-cat]');
+    const capPanels = {
+      facility: document.getElementById('capFacility'),
+      lab: document.getElementById('capLab'),
+      cert: document.getElementById('capCert')
+    };
+    capBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        capBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.dataset.capCat;
+        Object.entries(capPanels).forEach(([k, el]) => {
+          el.classList.toggle('hidden', k !== key);
+        });
+      });
+    });
+
+    document.getElementById('sendMailBtn').addEventListener('click', () => {
+      const company = document.getElementById('inqCompany').value.trim() || '미기재';
+      const material = document.getElementById('inqMaterial').value;
+      const note = document.getElementById('inqNote').value.trim() || '배합 및 견적 상담 요청드립니다.';
+      const subject = encodeURIComponent(`[홈페이지 문의] ${company} - ${material}`);
+      const body = encodeURIComponent(`업체명/담당자: ${company}\n관심 재질: ${material}\n\n문의 내용:\n${note}`);
+      window.location.href = `mailto:spchemic@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
