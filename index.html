@@ -47,6 +47,7 @@
       --accent-soft: rgba(29, 99, 237, 0.1);
       --gold: #d97706;
       --gold-soft: rgba(217, 119, 6, 0.12);
+      --logo-blue: #1b3f96;
       --hero-bg: linear-gradient(135deg, #09182c 0%, #102a4c 55%, #163b6b 100%);
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       --radius: 16px;
@@ -66,6 +67,7 @@
         --accent-soft: rgba(59, 130, 246, 0.16);
         --gold: #f59e0b;
         --gold-soft: rgba(245, 158, 11, 0.16);
+        --logo-blue: #8db4ff;
         --hero-bg: linear-gradient(135deg, #060d18 0%, #0d1f3a 55%, #122c52 100%);
         --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       }
@@ -502,7 +504,215 @@
     }
     .form-group textarea { min-height: 92px; resize: vertical; }
 
+    /* --- brand logo --- */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px 5px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      flex: none;
+    }
+    .brand-logo img { display: block; height: 32px; width: auto; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text > span { color: var(--logo-blue); }
+
+    /* --- capability cards with photo --- */
+    .cap-item {
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .cap-item:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
+    .cap-item:active { transform: scale(0.99); }
+    .cap-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cap-thumb {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-bottom: 2px;
+    }
+    .cap-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s;
+    }
+    .cap-item.is-doc .cap-thumb { background: #ffffff; }
+    .cap-item.is-doc .cap-thumb img { object-fit: contain; }
+    .cap-item:hover .cap-thumb img { transform: scale(1.04); }
+    .cap-zoom {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.62);
+      border-radius: 999px;
+      padding: 3px 8px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    /* --- photo lightbox --- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal[hidden] { display: none; }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 11, 20, 0.78);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .modal-panel {
+      position: relative;
+      z-index: 1;
+      width: min(980px, 100%);
+      max-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .modal-media {
+      position: relative;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      max-height: 62dvh;
+      overflow: hidden;
+    }
+    .modal-media img {
+      display: block;
+      max-width: 100%;
+      max-height: 62dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .modal-media.is-doc { background: #f1f5f9; }
+    .modal-media.is-doc img { background: #ffffff; }
+    .modal-missing {
+      color: #cbd5e1;
+      font-size: 14px;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: rgba(15, 23, 42, 0.8); }
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.5);
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-nav:hover { background: rgba(15, 23, 42, 0.8); }
+    .modal-nav[hidden] { display: none; }
+    .modal-nav.prev { left: 10px; }
+    .modal-nav.next { right: 10px; }
+    .modal-info {
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+      background: #ffffff;
+      border-top: 3px solid #e2312a;
+    }
+    .modal-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #1d4ed8;
+    }
+    .modal-info h3 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 6px;
+      color: #0f172a;
+    }
+    .modal-info p {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.65;
+    }
+    .modal-count {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 12px !important;
+      color: #64748b !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-source { font-size: 11.5px; color: #94a3b8; }
+    body.modal-open { overflow: hidden; }
+
     footer { padding: 28px 0 12px; font-size: 12.5px; color: var(--ink-3); }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .footer-brand img {
+      height: 26px;
+      width: auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 3px;
+    }
+    .footer-brand strong { font-size: 14px; color: var(--logo-blue); }
     .footer-inner { display: flex; flex-direction: column; gap: 6px; }
     .hidden { display: none !important; }
   </style>
@@ -511,13 +721,9 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1D63ED"/>
-          <circle cx="16" cy="16" r="8.5" stroke="#FFFFFF" stroke-width="3.2"/>
-          <circle cx="16" cy="16" r="2.8" fill="#93C5FD"/>
-        </svg>
-        <span>
-          삼포화학공업(주)
+        <span class="brand-logo"><img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="106" height="32" /></span>
+        <span class="brand-text">
+          <span>삼포화학공업(주)</span>
           <small>SAMPO CHEMICAL IND. CO., LTD.</small>
         </span>
       </a>
@@ -744,45 +950,153 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">Facility &amp; Quality</div>
-          <h2 class="sec-title">생산설비 · 실험기기 · 품질인증</h2>
+          <h2 class="sec-title">생산설비 · 시험기기 · 품질인증</h2>
           <p class="sec-desc">전용 배합 라인과 기업부설연구소 정밀 시험장비로 일관된 품질을 검증합니다.</p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="설비 및 인증 분류">
           <button class="tab-btn active" data-cap-cat="facility">생산설비 (8)</button>
-          <button class="tab-btn" data-cap-cat="lab">실험기기 (8)</button>
+          <button class="tab-btn" data-cap-cat="lab">시험기기 (8)</button>
           <button class="tab-btn" data-cap-cat="cert">품질인증 (6)</button>
         </div>
 
-        <div class="cap-grid" id="capFacility">
-          <div class="cap-item"><span class="cap-num">EQ-01</span><div class="cap-name">Banbury Mixer</div><div class="cap-sub">대용량 밀폐식 혼련</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-02</span><div class="cap-name">Kneader Mixer</div><div class="cap-sub">정밀 컴파운드 배합</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-03</span><div class="cap-name">Kneader (Color 전용)</div><div class="cap-sub">컬러·오염 방지 전용 라인</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-04</span><div class="cap-name">Mixing Roll</div><div class="cap-sub">균일 분산 및 시트 성형</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-05</span><div class="cap-name">Ribbon Batch Off</div><div class="cap-sub">리본형 냉각·적재</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-06</span><div class="cap-name">Batch Off Machine</div><div class="cap-sub">시트 연속 냉각·커팅</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-07</span><div class="cap-name">Calender</div><div class="cap-sub">정밀 두께 시트 압연</div></div>
-          <div class="cap-item"><span class="cap-num">EQ-08</span><div class="cap-name">특수배합실</div><div class="cap-sub">FKM·고기능 소재 전용 구역</div></div>
+<div class="cap-grid" id="capFacility">
+          <button type="button" class="cap-item" data-code="EQ-01" data-title="Banbury Mixer" data-sub="대용량 밀폐식 혼련" data-imgs="images/facility-banbury-mixer.jpg" data-desc="대용량 밀폐식 혼련기로 원재료와 약품을 고르게 분산시켜 컴파운드 배합의 기초를 만듭니다." aria-label="Banbury Mixer 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-banbury-mixer.jpg" alt="Banbury Mixer 대용량 밀폐식 혼련" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-01</span>
+            <span class="cap-name">Banbury Mixer</span>
+            <span class="cap-sub">대용량 밀폐식 혼련</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-02" data-title="Kneader Mixer" data-sub="정밀 컴파운드 배합" data-imgs="images/facility-kneader-mixer.jpg" data-desc="정밀 니더로 소량·특수 배합의 균일도와 재현성을 높입니다." aria-label="Kneader Mixer 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-kneader-mixer.jpg" alt="Kneader Mixer 정밀 컴파운드 배합" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-02</span>
+            <span class="cap-name">Kneader Mixer</span>
+            <span class="cap-sub">정밀 컴파운드 배합</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-03" data-title="Kneader (Color 전용)" data-sub="컬러·오염 방지 전용 라인" data-imgs="images/facility-kneader-color.jpg" data-desc="색상 교체 시 이물·오염을 막기 위해 컬러 컴파운드만 전용으로 배합하는 라인입니다." aria-label="Kneader (Color 전용) 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-kneader-color.jpg" alt="Kneader (Color 전용) 컬러·오염 방지 전용 라인" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-03</span>
+            <span class="cap-name">Kneader (Color 전용)</span>
+            <span class="cap-sub">컬러·오염 방지 전용 라인</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-04" data-title="Mixing Roll" data-sub="균일 분산 및 시트 성형" data-imgs="images/facility-mixing-roll.jpg" data-desc="혼련된 컴파운드를 롤 사이로 통과시켜 균일하게 분산하고 시트 형태로 성형합니다." aria-label="Mixing Roll 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-mixing-roll.jpg" alt="Mixing Roll 균일 분산 및 시트 성형" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-04</span>
+            <span class="cap-name">Mixing Roll</span>
+            <span class="cap-sub">균일 분산 및 시트 성형</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-05" data-title="Ribbon Batch Off" data-sub="리본형 냉각·적재" data-imgs="images/facility-ribbon-batch-off.jpg" data-desc="배합이 끝난 고무를 리본 형태로 냉각·적재해 다음 공정으로 이송합니다." aria-label="Ribbon Batch Off 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-ribbon-batch-off.jpg" alt="Ribbon Batch Off 리본형 냉각·적재" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-05</span>
+            <span class="cap-name">Ribbon Batch Off</span>
+            <span class="cap-sub">리본형 냉각·적재</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-06" data-title="Batch Off Machine" data-sub="시트 연속 냉각·커팅" data-imgs="images/facility-batch-off-machine.jpg" data-desc="압연된 시트를 연속으로 냉각하고 일정 폭으로 절단하는 자동 배출 설비입니다." aria-label="Batch Off Machine 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-batch-off-machine.jpg" alt="Batch Off Machine 시트 연속 냉각·커팅" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-06</span>
+            <span class="cap-name">Batch Off Machine</span>
+            <span class="cap-sub">시트 연속 냉각·커팅</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-07" data-title="Calender" data-sub="정밀 두께 시트 압연" data-imgs="images/facility-calender.jpg" data-desc="롤 간격을 정밀 제어해 두께가 일정한 고무 시트를 압연합니다." aria-label="Calender 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-calender.jpg" alt="Calender 정밀 두께 시트 압연" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-07</span>
+            <span class="cap-name">Calender</span>
+            <span class="cap-sub">정밀 두께 시트 압연</span>
+          </button>
+          <button type="button" class="cap-item" data-code="EQ-08" data-title="특수배합실" data-sub="FKM·고기능 소재 전용 구역" data-imgs="images/facility-special-room.jpg" data-desc="FKM 등 고기능·특수 소재를 범용 소재와 분리해 배합하는 전용 구역입니다." aria-label="특수배합실 사진 보기">
+            <span class="cap-thumb"><img src="images/facility-special-room.jpg" alt="특수배합실 FKM·고기능 소재 전용 구역" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">EQ-08</span>
+            <span class="cap-name">특수배합실</span>
+            <span class="cap-sub">FKM·고기능 소재 전용 구역</span>
+          </button>
         </div>
-
-        <div class="cap-grid hidden" id="capLab">
-          <div class="cap-item"><span class="cap-num">LAB-01</span><div class="cap-name">Rheometer</div><div class="cap-sub">가황 특성·토크 곡선 측정</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-02</span><div class="cap-name">Mooney Viscometer</div><div class="cap-sub">점도·스코치 안정성 평가</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-03</span><div class="cap-name">인장시험기</div><div class="cap-sub">인장강도·신율 물성 시험</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-04</span><div class="cap-name">노화시험기</div><div class="cap-sub">열노화 내구성 검증</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-05</span><div class="cap-name">노화시험기 (고온전용)</div><div class="cap-sub">특수고무 고온 열안정성</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-06</span><div class="cap-name">오존시험기</div><div class="cap-sub">내오존·크랙 저항성 평가</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-07</span><div class="cap-name">수분측정기</div><div class="cap-sub">원재료·배합물 수분 관리</div></div>
-          <div class="cap-item"><span class="cap-num">LAB-08</span><div class="cap-name">기업부설연구소</div><div class="cap-sub">신규 배합 개발 및 품질 검증</div></div>
+<div class="cap-grid hidden" id="capLab">
+          <button type="button" class="cap-item" data-code="LAB-01" data-title="Rheometer" data-sub="가황 특성·토크 곡선 측정" data-imgs="images/lab-rheometer.jpg" data-desc="가황 특성과 토크 곡선을 측정해 최적의 가황 조건을 확인합니다." aria-label="Rheometer 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-rheometer.jpg" alt="Rheometer 가황 특성·토크 곡선 측정" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-01</span>
+            <span class="cap-name">Rheometer</span>
+            <span class="cap-sub">가황 특성·토크 곡선 측정</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-02" data-title="Mooney Viscometer" data-sub="점도·스코치 안정성 평가" data-imgs="images/lab-mooney-viscometer.jpg" data-desc="무니 점도와 스코치 시간을 측정해 배합물의 가공 안정성을 평가합니다." aria-label="Mooney Viscometer 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-mooney-viscometer.jpg" alt="Mooney Viscometer 점도·스코치 안정성 평가" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-02</span>
+            <span class="cap-name">Mooney Viscometer</span>
+            <span class="cap-sub">점도·스코치 안정성 평가</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-03" data-title="인장시험기" data-sub="인장강도·신율 물성 시험" data-imgs="images/lab-tensile-tester.jpg" data-desc="인장강도, 신율, 모듈러스 등 고무의 기본 물성을 시험합니다." aria-label="인장시험기 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-tensile-tester.jpg" alt="인장시험기 인장강도·신율 물성 시험" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-03</span>
+            <span class="cap-name">인장시험기</span>
+            <span class="cap-sub">인장강도·신율 물성 시험</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-04" data-title="노화시험기" data-sub="열노화 내구성 검증" data-imgs="images/lab-aging-tester.jpg" data-desc="열노화 조건에서 물성 변화를 측정해 제품의 내구성을 검증합니다." aria-label="노화시험기 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-aging-tester.jpg" alt="노화시험기 열노화 내구성 검증" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-04</span>
+            <span class="cap-name">노화시험기</span>
+            <span class="cap-sub">열노화 내구성 검증</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-05" data-title="노화시험기 (고온전용)" data-sub="특수고무 고온 열안정성" data-imgs="images/lab-aging-tester-hot.jpg" data-desc="특수고무용 고온 노화시험기로 고온 환경에서의 열안정성을 평가합니다." aria-label="노화시험기 (고온전용) 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-aging-tester-hot.jpg" alt="노화시험기 (고온전용) 특수고무 고온 열안정성" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-05</span>
+            <span class="cap-name">노화시험기 (고온전용)</span>
+            <span class="cap-sub">특수고무 고온 열안정성</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-06" data-title="오존시험기" data-sub="내오존·크랙 저항성 평가" data-imgs="images/lab-ozone-tester.jpg" data-desc="오존에 노출된 시편의 크랙 발생으로 내오존성을 평가합니다." aria-label="오존시험기 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-ozone-tester.jpg" alt="오존시험기 내오존·크랙 저항성 평가" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-06</span>
+            <span class="cap-name">오존시험기</span>
+            <span class="cap-sub">내오존·크랙 저항성 평가</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-07" data-title="수분측정기" data-sub="원재료·배합물 수분 관리" data-imgs="images/lab-moisture-meter.jpg" data-desc="원재료와 배합물의 수분 함량을 측정·관리해 품질 편차를 줄입니다." aria-label="수분측정기 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-moisture-meter.jpg" alt="수분측정기 원재료·배합물 수분 관리" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-07</span>
+            <span class="cap-name">수분측정기</span>
+            <span class="cap-sub">원재료·배합물 수분 관리</span>
+          </button>
+          <button type="button" class="cap-item" data-code="LAB-08" data-title="기업부설연구소" data-sub="신규 배합 개발 및 품질 검증" data-imgs="images/lab-research-lab.jpg" data-desc="2012년 설립한 기업부설연구소에서 신규 배합 개발과 품질 검증을 수행합니다." aria-label="기업부설연구소 사진 보기">
+            <span class="cap-thumb"><img src="images/lab-research-lab.jpg" alt="기업부설연구소 신규 배합 개발 및 품질 검증" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">LAB-08</span>
+            <span class="cap-name">기업부설연구소</span>
+            <span class="cap-sub">신규 배합 개발 및 품질 검증</span>
+          </button>
         </div>
-
-        <div class="cap-grid hidden" id="capCert">
-          <div class="cap-item"><span class="cap-num">CERT-01</span><div class="cap-name">현대·기아 SQ 인증</div><div class="cap-sub">자동차 부품 공급품질 인증</div></div>
-          <div class="cap-item"><span class="cap-num">CERT-02</span><div class="cap-name">IATF 16949 (국문)</div><div class="cap-sub">글로벌 자동차 품질경영시스템</div></div>
-          <div class="cap-item"><span class="cap-num">CERT-03</span><div class="cap-name">IATF 16949 (영문)</div><div class="cap-sub">국제 자동차 산업 표준 인증</div></div>
-          <div class="cap-item"><span class="cap-num">CERT-04</span><div class="cap-name">비전기업 인증서</div><div class="cap-sub">인천광역시장 선정</div></div>
-          <div class="cap-item"><span class="cap-num">CERT-05</span><div class="cap-name">기업부설연구소 인정서</div><div class="cap-sub">한국산업기술진흥협회</div></div>
-          <div class="cap-item"><span class="cap-num">CERT-06</span><div class="cap-name">경영혁신형 인증서</div><div class="cap-sub">중소기업청 MAIN-BIZ</div></div>
+<div class="cap-grid hidden" id="capCert">
+          <button type="button" class="cap-item is-doc" data-code="CERT-01" data-title="현대·기아 SQ 인증" data-sub="자동차 부품 공급품질 인증" data-imgs="images/cert-hyundai-kia-sq.jpg" data-desc="현대·기아자동차 부품 공급품질(SQ) 인증서입니다." aria-label="현대·기아 SQ 인증 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-hyundai-kia-sq.jpg" alt="현대·기아 SQ 인증 자동차 부품 공급품질 인증" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-01</span>
+            <span class="cap-name">현대·기아 SQ 인증</span>
+            <span class="cap-sub">자동차 부품 공급품질 인증</span>
+          </button>
+          <button type="button" class="cap-item is-doc" data-code="CERT-02" data-title="IATF 16949 (국문)" data-sub="글로벌 자동차 품질경영시스템" data-imgs="images/cert-iatf-kr.jpg" data-desc="자동차 산업 품질경영시스템 국제규격 IATF 16949 국문 인증서입니다." aria-label="IATF 16949 (국문) 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-iatf-kr.jpg" alt="IATF 16949 (국문) 글로벌 자동차 품질경영시스템" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-02</span>
+            <span class="cap-name">IATF 16949 (국문)</span>
+            <span class="cap-sub">글로벌 자동차 품질경영시스템</span>
+          </button>
+          <button type="button" class="cap-item is-doc" data-code="CERT-03" data-title="IATF 16949 (영문)" data-sub="국제 자동차 산업 표준 인증" data-imgs="images/cert-iatf-en.jpg" data-desc="동일 인증의 영문 인증서로, 해외 고객사 제출에 사용합니다." aria-label="IATF 16949 (영문) 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-iatf-en.jpg" alt="IATF 16949 (영문) 국제 자동차 산업 표준 인증" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-03</span>
+            <span class="cap-name">IATF 16949 (영문)</span>
+            <span class="cap-sub">국제 자동차 산업 표준 인증</span>
+          </button>
+          <button type="button" class="cap-item is-doc" data-code="CERT-04" data-title="비전기업 인증서" data-sub="인천광역시장 선정" data-imgs="images/cert-vision-company.jpg" data-desc="인천광역시가 성장 가능성이 높은 기업에 수여하는 비전기업 인증서입니다." aria-label="비전기업 인증서 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-vision-company.jpg" alt="비전기업 인증서 인천광역시장 선정" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-04</span>
+            <span class="cap-name">비전기업 인증서</span>
+            <span class="cap-sub">인천광역시장 선정</span>
+          </button>
+          <button type="button" class="cap-item is-doc" data-code="CERT-05" data-title="기업부설연구소 인정서" data-sub="한국산업기술진흥협회" data-imgs="images/cert-research-institute.jpg" data-desc="한국산업기술진흥협회가 인정한 기업부설연구소 인정서입니다." aria-label="기업부설연구소 인정서 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-research-institute.jpg" alt="기업부설연구소 인정서 한국산업기술진흥협회" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-05</span>
+            <span class="cap-name">기업부설연구소 인정서</span>
+            <span class="cap-sub">한국산업기술진흥협회</span>
+          </button>
+          <button type="button" class="cap-item is-doc" data-code="CERT-06" data-title="경영혁신형 인증서" data-sub="중소기업청 MAIN-BIZ" data-imgs="images/cert-main-biz.jpg" data-desc="중소기업청 MAIN-BIZ 경영혁신형 중소기업 인증서입니다." aria-label="경영혁신형 인증서 사진 보기">
+            <span class="cap-thumb"><img src="images/cert-main-biz.jpg" alt="경영혁신형 인증서 중소기업청 MAIN-BIZ" loading="lazy" decoding="async" /><span class="cap-zoom">사진</span></span>
+            <span class="cap-num">CERT-06</span>
+            <span class="cap-name">경영혁신형 인증서</span>
+            <span class="cap-sub">중소기업청 MAIN-BIZ</span>
+          </button>
         </div>
       </div>
     </section>
@@ -854,9 +1168,35 @@
     </section>
   </main>
 
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+      <div class="modal-media" id="modalMedia">
+        <button type="button" class="modal-nav prev" id="modalPrev" aria-label="이전 사진" hidden>‹</button>
+        <img id="modalImg" src="" alt="" />
+        <button type="button" class="modal-nav next" id="modalNext" aria-label="다음 사진" hidden>›</button>
+      </div>
+      <div class="modal-info">
+        <div class="modal-code" id="modalCode"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-count">
+          <span id="modalIndex"></span>
+          <span class="modal-source">삼포화학공업(주) 현장 사진</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-inner">
-      <div><strong>삼포화학공업(주)</strong> &nbsp;|&nbsp; 대표자 : 이홍규 &nbsp;|&nbsp; 인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</div>
+      <div class="footer-brand">
+        <img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" />
+        <strong>삼포화학공업(주)</strong>
+      </div>
+      <div>대표자 : 이홍규 &nbsp;|&nbsp; 인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</div>
       <div>TEL : 032-817-0652 &nbsp;|&nbsp; FAX : 032-817-0655 &nbsp;|&nbsp; spchemic@gmail.com</div>
       <div>© SAMPO CHEMICAL IND. CO., LTD. All rights reserved.</div>
     </div>
@@ -892,6 +1232,91 @@
         });
       });
     });
+
+    // ---- photo lightbox ----
+    (function () {
+      const modal = document.getElementById('photoModal');
+      const media = document.getElementById('modalMedia');
+      const imgEl = document.getElementById('modalImg');
+      const codeEl = document.getElementById('modalCode');
+      const titleEl = document.getElementById('modalTitle');
+      const descEl = document.getElementById('modalDesc');
+      const indexEl = document.getElementById('modalIndex');
+      const btnClose = document.getElementById('modalClose');
+      const btnPrev = document.getElementById('modalPrev');
+      const btnNext = document.getElementById('modalNext');
+      const items = Array.from(document.querySelectorAll('.cap-item[data-imgs]'));
+      let current = null, list = [], pos = 0, lastFocus = null;
+
+      function render() {
+        const src = list[pos];
+        if (src) {
+          imgEl.style.display = '';
+          imgEl.src = src;
+          imgEl.alt = (current.dataset.title || '') + ' 사진 ' + (pos + 1);
+        } else {
+          imgEl.style.display = 'none';
+        }
+        const multi = list.length > 1;
+        btnPrev.hidden = !multi;
+        btnNext.hidden = !multi;
+        indexEl.textContent = list.length ? (pos + 1) + ' / ' + list.length : '등록된 사진이 없습니다';
+        // preload neighbours
+        [list[pos + 1], list[pos - 1]].forEach(s => { if (s) { const i = new Image(); i.src = s; } });
+      }
+
+      function open(item) {
+        current = item;
+        list = (item.dataset.imgs || '').split(',').map(s => s.trim()).filter(Boolean);
+        pos = 0;
+        lastFocus = document.activeElement;
+        codeEl.textContent = item.dataset.code || '';
+        titleEl.textContent = item.dataset.title || '';
+        descEl.textContent = item.dataset.desc || item.dataset.sub || '';
+        media.classList.toggle('is-doc', item.classList.contains('is-doc'));
+        render();
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        btnClose.focus();
+      }
+
+      function close() {
+        modal.hidden = true;
+        imgEl.removeAttribute('src');
+        document.body.classList.remove('modal-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      function step(d) {
+        if (list.length < 2) return;
+        pos = (pos + d + list.length) % list.length;
+        render();
+      }
+
+      items.forEach(item => {
+        item.addEventListener('click', () => open(item));
+      });
+      btnClose.addEventListener('click', close);
+      modal.querySelector('[data-close]').addEventListener('click', close);
+      btnPrev.addEventListener('click', () => step(-1));
+      btnNext.addEventListener('click', () => step(1));
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', e => {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+      // swipe on touch devices
+      let sx = null;
+      media.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+      media.addEventListener('touchend', e => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+        sx = null;
+      }, { passive: true });
+    })();
 
     document.getElementById('sendMailBtn').addEventListener('click', () => {
       const company = document.getElementById('inqCompany').value.trim() || '미기재';
