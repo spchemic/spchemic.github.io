@@ -520,6 +520,15 @@
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-text > span { color: var(--logo-blue); }
 
+    @media (max-width: 520px) {
+      .brand { gap: 8px; font-size: 15px; }
+      .brand-logo { padding: 2px 3px; border-radius: 8px; }
+      .brand-logo img { height: 26px; }
+      .cap-thumb { aspect-ratio: 5 / 4; }
+      .modal { padding: 10px; }
+      .modal-panel { max-height: calc(100dvh - 20px); }
+    }
+
     /* --- capability cards with photo --- */
     .cap-item {
       text-align: left;
