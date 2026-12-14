@@ -897,6 +897,8 @@
       .modal-panel { max-height: calc(100dvh - 20px); }
     }
 
+    .nav-row { display: contents; }
+
     /* ---------- language switch (KR | EN) ---------- */
     .lang-switch {
       display: inline-flex;
@@ -923,11 +925,48 @@
     }
     .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
     .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
-    .lang-switch .lang-sep { color: var(--line-2); font-size: 9px; }
+    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 10px; }
 
     @media (max-width: 640px) {
-      .lang-switch { order: 2; }
-      .lang-switch a { height: 20px; padding: 0 6px; }
+      /* nav + language switch share the second row, so the brand and phone stay on one line */
+      .nav-row {
+        display: flex;
+        order: 3;
+        width: 100%;
+        align-items: flex-end;
+        gap: 8px;
+        margin-top: 6px;
+        padding-top: 5px;
+        border-top: 1px solid var(--line);
+      }
+      .nav-links {
+        order: 0;
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border-top: 0;
+      }
+      .lang-switch {
+        order: 0;
+        flex: none;
+        margin: 0;
+        padding: 0 0 6px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 12.5px;
+        letter-spacing: 0;
+      }
+      .lang-switch a { height: auto; padding: 3px 5px; border-radius: 6px; }
+      .lang-switch a.is-active { background: transparent; color: var(--accent-deep); }
+      .nav-cta { font-size: 11.5px; padding: 6px 10px; }
+    }
+
+    @media (max-width: 400px) {
+      .nav-cta { font-size: 11px; padding: 5px 9px; }
+      .brand { gap: 6px; }
     }
 
     .hidden { display: none !important; }
@@ -943,16 +982,18 @@
           <small>SAMPO CHEMICAL IND. CO., LTD.</small>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Main menu">
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#quality">Facility &amp; Quality</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <a href="index.html" hreflang="ko" lang="ko">KR</a>
-        <span class="lang-sep" aria-hidden="true">|</span>
-        <a href="en.html" class="is-active" aria-current="true" hreflang="en" lang="en">EN</a>
+      <div class="nav-row">
+        <nav class="nav-links" aria-label="Main menu">
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+          <a href="#quality">Facility &amp; Quality</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language / 언어">
+          <a href="index.html" hreflang="ko" lang="ko">KR</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="en.html" class="is-active" aria-current="true" hreflang="en" lang="en">EN</a>
+        </div>
       </div>
       <a href="tel:+82-32-817-0652" class="nav-cta">📞 +82-32-817-0652</a>
     </div>
@@ -964,7 +1005,7 @@
         <div class="hero-grid">
           <div>
             <div class="eyebrow">SINCE 1989 · Rubber compounding specialists, Namdong Industrial Complex</div>
-            <h1>High-performance rubber compounds,<br />crafted over 37 years</h1>
+            <h1>High-performance rubber<br />compounds, crafted over 37 years</h1>
             <p class="lead">
               Sampo Chemical Ind. Co., Ltd. compounds natural and synthetic rubber (CMB/FMB) for
               automotive parts, wire and cable sheathing and specialty fluoroelastomer (FKM)
