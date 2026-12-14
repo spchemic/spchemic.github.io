@@ -991,6 +991,39 @@
     }
 
     .hidden { display: none !important; }
+    /* ---------- language switch (KR | EN) ---------- */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      gap: 1px;
+      padding: 3px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .lang-switch a {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      color: var(--ink-3);
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
+    .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
+    .lang-switch .lang-sep { color: var(--line-2); font-size: 9px; }
+
+    @media (max-width: 640px) {
+      .lang-switch { order: 2; }
+      .lang-switch a { height: 20px; padding: 0 6px; }
+    }
+
   
     /* ---------- material detail pages ---------- */
     .mat-nav { background: #ffffff; border-bottom: 1px solid var(--line); }
@@ -1113,6 +1146,11 @@
         <a href="index.html#quality">설비·품질</a>
         <a href="index.html#contact">오시는길</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
+        <a href="index.html" class="is-active" aria-current="true" hreflang="ko" lang="ko">KR</a>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <a href="en.html#products" hreflang="en" lang="en">EN</a>
+      </div>
       <a href="tel:032-817-0652" class="nav-cta">📞 032-817-0652</a>
     </div>
   </header>

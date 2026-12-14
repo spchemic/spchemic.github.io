@@ -9,6 +9,9 @@
   <meta name="keywords" content="삼포화학공업, 삼포화학공업(주), NBR, EPDM, CMB, FMB, NR, SBR, BR, CR, ACM, AEM, FKM, H-NBR, VMQ, 고무 컴파운드, 고무 배합, 산업용 고무, 자동차부품 고무, 불소고무, 남동공단" />
   <meta name="naver-site-verification" content="6bcd0d5eed6dcf94206a1fb629a5252aaed52088" />
   <link rel="canonical" href="https://spchemic.github.io/" />
+  <link rel="alternate" hreflang="ko" href="https://spchemic.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://spchemic.github.io/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://spchemic.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="삼포화학공업(주)" />
   <meta property="og:title" content="삼포화학공업(주) | 고무 컴파운드 · CMB · FMB 전문기업" />
@@ -892,6 +895,39 @@
       .modal-panel { max-height: calc(100dvh - 20px); }
     }
 
+    /* ---------- language switch (KR | EN) ---------- */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      gap: 1px;
+      padding: 3px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .lang-switch a {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      color: var(--ink-3);
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
+    .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
+    .lang-switch .lang-sep { color: var(--line-2); font-size: 9px; }
+
+    @media (max-width: 640px) {
+      .lang-switch { order: 2; }
+      .lang-switch a { height: 20px; padding: 0 6px; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -911,6 +947,11 @@
         <a href="#quality">설비·품질</a>
         <a href="#contact">오시는길</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
+        <a href="index.html" class="is-active" aria-current="true" hreflang="ko" lang="ko">KR</a>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <a href="en.html" hreflang="en" lang="en">EN</a>
+      </div>
       <a href="tel:032-817-0652" class="nav-cta">📞 032-817-0652</a>
     </div>
   </header>
