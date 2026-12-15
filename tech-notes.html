@@ -1136,32 +1136,26 @@
     .gloss b { display: block; font-size: 12.5px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
     .gloss span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
 
-    /* ---- 재질 카드 ---- */
-    .mat-list { display: flex; flex-direction: column; gap: 16px; }
-    .mat-note { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 84px; }
-    @media (max-width: 640px) { .mat-note { scroll-margin-top: 130px; } }
-    .mat-hd { padding: 16px 18px 15px; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, #f4faff 0%, #ffffff 70%); }
-    .mat-hd-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 6px; }
-    .mat-code { font-size: 21px; font-weight: 800; color: var(--brand); letter-spacing: -0.02em; line-height: 1.15; }
-    .mat-kr { font-size: 12px; font-weight: 700; color: var(--ink-3); }
-    .mat-sum { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
-    .mat-body { padding: 16px 18px 18px; display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 840px) { .mat-body { grid-template-columns: 1fr 1fr; gap: 16px 24px; } }
-    .mat-block h4 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 7px; }
-    .mat-block h4.warn { color: var(--gold); }
-    .mat-block ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .mat-block li { position: relative; padding-left: 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
-    .mat-block li::before { content: '✓'; position: absolute; left: 0; top: 0; font-size: 11px; font-weight: 800; color: var(--accent); }
-    .mat-block ul.warn li::before { content: '!'; color: var(--gold); }
-    .use-wrap { grid-column: 1 / -1; }
-    .use-chip { display: inline-flex; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
-    .mat-spec { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .spec-pill { display: inline-flex; align-items: baseline; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 9px; }
-    .spec-pill b { color: var(--brand); font-weight: 800; }
-    .mat-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 11px 18px; border-top: 1px dashed var(--line-2); background: var(--surface-2); }
-    .mat-foot a.more { font-size: 12.5px; font-weight: 800; color: var(--accent-deep); }
-    .mat-foot a.more:hover { text-decoration: underline; }
-    .mat-foot .foot-note { font-size: 11.5px; color: var(--ink-3); }
+    /* ---- 재질 카드 (압축형 · 다리 역할) ---- */
+    .mat-list { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media (min-width: 720px) { .mat-list { grid-template-columns: repeat(2, 1fr); gap: 13px; } }
+    .mat-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 14px 15px 12px; box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04); scroll-margin-top: 96px; transition: border-color 0.15s, box-shadow 0.15s; }
+    @media (max-width: 640px) { .mat-card { scroll-margin-top: 132px; } }
+    .mat-card:hover { border-color: #c4dbf5; box-shadow: 0 10px 24px rgba(26, 111, 224, 0.1); }
+    .mat-top { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
+    .mat-code { font-size: 17px; font-weight: 800; color: var(--brand); letter-spacing: -0.02em; line-height: 1.2; }
+    .mat-kr { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+    .mat-like { font-size: 13px; color: var(--ink); line-height: 1.65; margin-bottom: 9px; letter-spacing: -0.01em; }
+    .mat-miss { font-size: 12.5px; color: var(--ink-2); line-height: 1.62; background: #fdf8ee; border: 1px solid #f3e5cb; border-radius: 10px; padding: 9px 11px; }
+    .mat-lbl { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent); background: #eaf5ff; border-radius: 5px; padding: 2px 6px; margin-right: 6px; vertical-align: 1px; }
+    .mat-miss .mat-lbl { color: var(--gold); background: #fbf0d8; }
+    .mat-go { margin-top: auto; padding-top: 10px; align-self: flex-start; font-size: 12px; font-weight: 800; color: var(--accent-deep); border-bottom: 1px solid transparent; }
+    .mat-go:hover { border-bottom-color: currentColor; }
+
+    /* ---- 향후 사례 안내 ---- */
+    .note-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 18px; padding: 12px 15px; background: var(--surface-2); border: 1px dashed var(--line-2); border-radius: 12px; }
+    .note-strip b { font-size: 12.5px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+    .note-strip span { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 
     /* ---- 시험·검증 ---- */
     .fac-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -1534,274 +1528,99 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">Step 3 · Materials</div>
-          <h2 class="sec-title">재질별 특성과 실제 사용처</h2>
+          <h2 class="sec-title">재질별 카드 — 생활 속 모습과 흔한 실수</h2>
           <p class="sec-desc">
-            취급하는 8계열을 강점·주의점·사용처 순서로 정리했습니다. 상세 사양 페이지가 있는 재질은 카드 하단에서 바로 이동할 수 있습니다.
+            취급하는 8계열을, 재질 이름만 보고 감이 오지 않을 때 읽는 두 줄로 줄였습니다.
+            <b>생활 속에서 만나는 모습</b> 한 줄과 <b>흔히 하는 선택 실수</b> 하나 — 강점·사용처·물성 수치는 각 재질의 상세 사양 페이지에 정리해 두었습니다.
           </p>
         </div>
         <div class="mat-list">
           
-        <article class="mat-note" id="m-nbr">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+          <article class="mat-card" id="m-nbr">
+            <div class="mat-top">
               <span class="mat-code">NBR</span>
-              <span class="mat-kr">니트릴 고무 (Nitrile Rubber)</span>
-              <span class="badge">내유성</span><span class="badge">범용</span>
+              <span class="mat-kr">니트릴 고무</span>
             </div>
-            <p class="mat-sum">기름과 연료에 가장 강한, 산업용 고무의 기본 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-40~120℃</b></span><span class="spec-pill">내유 <b>우수</b></span><span class="spec-pill">내후 <b>약함</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>휘발유·경유·그리스·유압유에 잘 견딥니다. AN(아크릴로니트릴) 함량으로 내유성과 유연성을 조절합니다.</li><li>내마모성과 기계적 강도가 좋아 씰·호스 같은 반복 사용 부품에 적합합니다.</li><li>가격 대비 성능이 좋아 가장 널리 쓰이는 내유 재질입니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>햇빛·오존에 약해 실외 장기 노출에는 적합하지 않습니다.</li><li>케톤·에스터 같은 극성 용제와 강산에는 부풀거나 손상될 수 있습니다.</li><li>120℃를 넘는 고온에서는 경화·수축이 진행됩니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">오링(O-RING)</span><span class="use-chip">오일씰</span><span class="use-chip">연료·오일 호스</span><span class="use-chip">유압 패킹</span><span class="use-chip">작업화</span><span class="use-chip">인쇄 롤</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="nbr.html">NBR 상세 사양 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-epdm">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>자동차 오일 씰·주유 호스 안쪽, 세차기 워셔 — 기름을 묻어도 부풀지 않는, 산업 고무의 기본값.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>옥외 창틀·실외 배선에 쓰면 햇빛과 오존에 갈라집니다. 실외라면 EPDM입니다.</p>
+            <a class="mat-go" href="nbr.html">NBR 상세 사양 →</a>
+          </article>
+          <article class="mat-card" id="m-epdm">
+            <div class="mat-top">
               <span class="mat-code">EPDM</span>
               <span class="mat-kr">에틸렌프로필렌 고무</span>
-              <span class="badge special">내후·내오존</span><span class="badge">야외·방수</span>
             </div>
-            <p class="mat-sum">햇빛·비·오존·스팀에 강해, 야외와 물을 다루는 곳의 표준 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-50~150℃</b></span><span class="spec-pill">내유 <b>약함</b></span><span class="spec-pill">내후 <b>매우 우수</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>오존·자외선·열노화에 매우 강해 실외에서도 오래 견딥니다.</li><li>물·스팀·냉각수·알코올·케톤에 강하고 전기절연성도 좋습니다.</li><li>저온에서도 유연해 겨울철 옥외 부품에 유리합니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>기름·연료(광유계)에는 매우 약해 오일이 닿는 곳에는 쓸 수 없습니다.</li><li>접착과 가류가 느린 편이라 생산 조건 관리가 필요합니다.</li><li>가스 투과성이 커서 공기·가스 씰링에는 불리합니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">창호·도어 가스켓</span><span class="use-chip">방수 패킹</span><span class="use-chip">냉각수(라디에이터) 호스</span><span class="use-chip">건축·태양광 실링</span><span class="use-chip">옥외 방수 시트</span><span class="use-chip">브레이크 부품</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="epdm.html">EPDM 상세 사양 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-cr">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>자동차 창틀·도어 고무, 정원 호스, 옥상 방수 시트 — 비와 햇빛을 계속 맞아도 갈라지지 않는 고무.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>기름이 닿는 곳에 쓰면 짧은 시간에 부풀어 물러집니다. 기계 주변 유증기, 공장 바닥도 마찬가지입니다.</p>
+            <a class="mat-go" href="epdm.html">EPDM 상세 사양 →</a>
+          </article>
+          <article class="mat-card" id="m-cr">
+            <div class="mat-top">
               <span class="mat-code">CR</span>
               <span class="mat-kr">클로로프렌 고무</span>
-              <span class="badge">난연</span><span class="badge">내후</span>
             </div>
-            <p class="mat-sum">난연성과 내후성을 겸비한 범용 특수고무입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-40~120℃</b></span><span class="spec-pill">내유 <b>보통</b></span><span class="spec-pill">내후 <b>우수</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>자기소화성을 가진 난연 재질로 화재 위험이 있는 곳에 적합합니다.</li><li>오존·햇빛에 강하고 금속과의 접착력이 좋습니다.</li><li>반복 변형에 강해 벨트·방진 부품에 오래 쓰입니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>범용 고무보다 단가가 높습니다.</li><li>극성 용제와 강산에는 약합니다.</li><li>저온(-20℃ 이하)에서는 딱딱해집니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">전선 피복</span><span class="use-chip">방진고무(엔진·모터 마운트)</span><span class="use-chip">컨베이어 벨트</span><span class="use-chip">호스 커버</span><span class="use-chip">접착제</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="index.html#products">제품 라인업에서 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-acm">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>배전함 전선 피복, 모터·엘리베이터 아래 방진 고무 — 불이 붙어도 스스로 꺼지는 고무.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>한겨울 옥외 설비(-20℃ 이하)에 쓰면 딱딱해져 진동을 잡지 못합니다. 저온이면 VMQ 쪽입니다.</p>
+            <a class="mat-go" href="index.html#products">제품 라인업에서 보기 →</a>
+          </article>
+          <article class="mat-card" id="m-acm">
+            <div class="mat-top">
               <span class="mat-code">ACM</span>
               <span class="mat-kr">아크릴 고무 (AEM 포함)</span>
-              <span class="badge special">고온 내유</span><span class="badge">자동차</span>
             </div>
-            <p class="mat-sum">150~175℃의 뜨거운 기름에서도 견디는, 자동차 구동계의 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-25~175℃</b></span><span class="spec-pill">내유 <b>우수</b></span><span class="spec-pill">내후 <b>보통</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>고온에서 기름에 대한 저항성이 뛰어납니다(미션오일·엔진오일).</li><li>내오존·내산소성이 좋아 장기 사용 부품에 적합합니다.</li><li>NBR이 버티지 못하는 고온 오일 환경의 대안이 됩니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>저온 유연성이 부족해 -20℃ 이하에서는 취성이 생깁니다.</li><li>물·스팀·에스터계 오일에는 약합니다.</li><li>가공과 접착이 어려워 전용 배합 설계가 필요합니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">자동변속기(ATF) 씰</span><span class="use-chip">파워스티어링 씰</span><span class="use-chip">고온 오일 O-RING</span><span class="use-chip">립씰·가스켓</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="index.html#products">제품 라인업에서 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-vmq">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>자동변속기(ATF) 씰, 파워스티어링 씰 — 150℃가 넘는 뜨거운 기름 속에서 버티는 고무.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>겨울철 야외나 냉간 시동이 잦은 장비에 쓰면 -25℃ 부근에서 취성이 생겨 깨집니다.</p>
+            <a class="mat-go" href="index.html#products">제품 라인업에서 보기 →</a>
+          </article>
+          <article class="mat-card" id="m-vmq">
+            <div class="mat-top">
               <span class="mat-code">VMQ</span>
               <span class="mat-kr">실리콘 고무</span>
-              <span class="badge special">극저온~고온</span><span class="badge">식품·의료</span>
             </div>
-            <p class="mat-sum">-55℃부터 220℃까지, 인체에 무해하고 전기가 통하지 않는 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-55~220℃</b></span><span class="spec-pill">내유 <b>약함</b></span><span class="spec-pill">내후 <b>우수</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>낮은 온도에서도 유연하고 200℃ 이상에서도 물성을 유지합니다.</li><li>무독·무취·무미로 식품·의료·유아용품에 사용할 수 있습니다.</li><li>전기절연성이 매우 우수하고 압축영구줄음이 적어 씰에 유리합니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>기름·연료·용제에 닿으면 부풀어 오릅니다.</li><li>인장강도와 내마모성이 낮아 마찰이 심한 곳에는 부적합합니다.</li><li>가스가 잘 통과하고 단가가 높습니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">식품·의료용 패킹</span><span class="use-chip">정수기·커피머신 실링</span><span class="use-chip">고온 가스켓</span><span class="use-chip">전기·전자 절연부</span><span class="use-chip">베이킹 몰드</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="index.html#products">제품 라인업에서 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-hnbr">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>빵 틀·정수기·커피머신 패킹, 전자레인지 문 씰 — 냄새도 독도 없이 -55℃에서 220℃까지.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>기름·연료가 닿는 곳에 쓰면 스펀지처럼 부풀어 오릅니다. 오일 씰에는 쓰지 않는 재질입니다.</p>
+            <a class="mat-go" href="index.html#products">제품 라인업에서 보기 →</a>
+          </article>
+          <article class="mat-card" id="m-hnbr">
+            <div class="mat-top">
               <span class="mat-code">H-NBR</span>
               <span class="mat-kr">수소화 니트릴 고무</span>
-              <span class="badge special">고내열·내유</span><span class="badge">고압 씰</span>
             </div>
-            <p class="mat-sum">NBR의 내유성을 그대로 두고 내열·강도·내마모를 끌어올린 상위 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-40~150℃</b></span><span class="spec-pill">내유 <b>우수</b></span><span class="spec-pill">내후 <b>보통</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>150℃ 고온에서도 기름에 강해 고압·고온 씰에 적합합니다.</li><li>NBR보다 내오존·내마모·기계적 강도가 크게 향상되었습니다.</li><li>냉매·가스 투과가 적어 컴프레서 부품에 유리합니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>단가가 NBR보다 높습니다.</li><li>극성 용제·강산에는 여전히 취약합니다.</li><li>가황·가공 조건이 까다로워 배합 설계 경험이 필요합니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">엔진 타이밍벨트</span><span class="use-chip">고압 유압 씰·O-RING</span><span class="use-chip">컴프레서·에어컨 부품</span><span class="use-chip">전기차·수소차 구동계 씰</span><span class="use-chip">산업기계 롤</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="hnbr.html">H-NBR 상세 사양 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-fkm">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>에어컨 컴프레서 씰, 고압 유압 실린더 — NBR이 못 버티는 150℃ 기름을 잡는 고무.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>상온·일반 오일 용도에 쓰면 NBR로 충분한 자리에 값을 더 얹는 셈입니다. 온도가 관건일 때만.</p>
+            <a class="mat-go" href="hnbr.html">H-NBR 상세 사양 →</a>
+          </article>
+          <article class="mat-card" id="m-fkm">
+            <div class="mat-top">
               <span class="mat-code">FKM</span>
-              <span class="mat-kr">불소 고무 (Fluoro Rubber)</span>
-              <span class="badge special">초고열</span><span class="badge special">내약품</span>
+              <span class="mat-kr">불소 고무</span>
             </div>
-            <p class="mat-sum">200℃ 이상의 열과 강한 화학약품·연료를 함께 견디는 최고급 재질입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-20~230℃</b></span><span class="spec-pill">내유 <b>최상</b></span><span class="spec-pill">내후 <b>우수</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>200℃ 이상에서도 물성을 유지하는 최고 수준의 내열성을 가집니다.</li><li>산·알칼리·용제·연료에 대한 저항성이 가장 뛰어납니다.</li><li>연료 투과가 적고 장기 신뢰성이 요구되는 곳에 쓰입니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>취급 재질 중 단가가 가장 높습니다.</li><li>저온(-20℃ 이하)에서는 유연성을 잃습니다.</li><li>물·스팀·케톤·에스터에는 사용 범위가 제한됩니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">반도체·화학플랜트 밸브·펌프 씰</span><span class="use-chip">고온 엔진 가스켓·오일씰</span><span class="use-chip">자동차 연료계</span><span class="use-chip">항공·방산 부품</span><span class="use-chip">분석기기</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="fkm.html">FKM 상세 사양 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-nr">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>반도체·화학플랜트 밸브 씰, 고온 엔진 가스켓 — 산·용제·연료를 200℃에서 견디는 마지막 카드.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>물·스팀이 계속 닿는 곳에 쓰면 비싼 고무가 오히려 먼저 삽니다. 스팀 라인은 EPDM입니다.</p>
+            <a class="mat-go" href="fkm.html">FKM 상세 사양 →</a>
+          </article>
+          <article class="mat-card" id="m-nr">
+            <div class="mat-top">
               <span class="mat-code">NR · SBR · BR</span>
-              <span class="mat-kr">천연고무 · 범용 합성고무</span>
-              <span class="badge">탄성·강도</span><span class="badge">가성비</span>
+              <span class="mat-kr">천연·범용 합성고무</span>
             </div>
-            <p class="mat-sum">탄성과 강도, 가격에서 가장 유리한 기본 범용 고무입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">온도 <b>-60~100℃</b></span><span class="spec-pill">내유 <b>약함</b></span><span class="spec-pill">내후 <b>약함</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>탄성·인장강도·반발탄성이 뛰어나 충격과 진동을 잘 흡수합니다.</li><li>BR은 내마모성이 특히 좋고, NR은 인장강도가 가장 높습니다.</li><li>가격이 가장 낮고 성형 가공이 쉬워 대량 부품에 적합합니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>기름·오존·자외선에 약해 실외에서 갈라짐이 생깁니다.</li><li>내열이 90~100℃ 수준으로 낮습니다.</li><li>NR은 저온에서 결정화되어 딱딱해질 수 있습니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">방진 마운트·고무 스프링</span><span class="use-chip">산업용 롤러</span><span class="use-chip">쿠션·매트</span><span class="use-chip">타이어·벨트</span><span class="use-chip">고무 패드·범퍼</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="index.html#products">제품 라인업에서 보기 →</a>
-          </div>
-        </article>
-        <article class="mat-note" id="m-cmb">
-          <div class="mat-hd">
-            <div class="mat-hd-top">
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>자동차 방진 마운트, 놀이터 바닥 매트, 산업용 롤러 — 튕겨내고 흡수하는 힘 하나는 가장 좋은 고무.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>기름이나 햇빛이 닿는 옥외에 깔면 갈라지고 늘어납니다. 옥외 매트가 금방 상하는 이유입니다.</p>
+            <a class="mat-go" href="index.html#products">제품 라인업에서 보기 →</a>
+          </article>
+          <article class="mat-card" id="m-cmb">
+            <div class="mat-top">
               <span class="mat-code">CMB · FMB</span>
               <span class="mat-kr">마스터배치 · 반제품 컴파운드</span>
-              <span class="badge">반제품</span><span class="badge special">맞춤 배합</span>
             </div>
-            <p class="mat-sum">성형 공장이 배합 설비 없이 바로 프레스에 넣을 수 있는 중간 소재입니다.</p>
-            <div class="mat-spec"><span class="spec-pill">형태 <b>시트·리본</b></span><span class="spec-pill">포장 <b>20~30kg</b></span><span class="spec-pill">성적서 <b>로트별 COA</b></span></div>
-          </div>
-          <div class="mat-body">
-            <div class="mat-block">
-              <h4>이런 점이 강합니다</h4>
-              <ul><li>혼련·배합 설비 없이 바로 성형할 수 있어 공정과 설비 부담이 줄어듭니다.</li><li>Calender 설비로 두께·폭이 균일한 시트로 공급합니다.</li><li>시트·리본·맞춤 포장(20~30kg 등)으로 성형 방식에 맞춰 공급합니다.</li></ul>
-            </div>
-            <div class="mat-block">
-              <h4 class="warn">이런 점은 주의하세요</h4>
-              <ul class="warn"><li>보관 온도·습도 관리가 필요합니다(스코치 방지).</li><li>사용 기한과 재고 회전을 관리해야 합니다.</li><li>배합을 바꾸면 물성을 다시 확인해야 합니다.</li></ul>
-            </div>
-            <div class="mat-block use-wrap">
-              <h4>실제로 이렇게 쓰입니다</h4>
-              <div class="chip-list"><span class="use-chip">프레스 성형 공장의 원료</span><span class="use-chip">자동차·공업부품 성형</span><span class="use-chip">소량 다품종 시험 생산</span><span class="use-chip">표준 컴파운드 즉시 사용</span></div>
-            </div>
-          </div>
-          <div class="mat-foot">
-            <span class="foot-note">특성치는 일반적인 범위이며, 배합·제품 형상에 따라 달라집니다.</span>
-            <a class="more" href="cmb-fmb.html">CMB·FMB 상세 사양 보기 →</a>
-          </div>
-        </article>
+            <p class="mat-like"><span class="mat-lbl">이런 곳에</span>성형 공장이 배합 설비 없이 프레스에 바로 넣는 ‘반죽된 고무 시트’ — 밀가루 반죽을 사 오는 셈입니다.</p>
+            <p class="mat-miss"><span class="mat-lbl warn">흔한 실수</span>여름 창고처럼 더운 곳에 두면 스코치되어 눌러도 형체가 남지 않습니다. 서늘한 보관과 유효기간 관리가 답입니다.</p>
+            <a class="mat-go" href="cmb-fmb.html">CMB·FMB 상세 사양 →</a>
+          </article>
+        </div>
+        <div class="note-strip">
+          <b>현장 사례를 쌓아 갑니다</b>
+          <span>성형·배합 현장에서 실제로 겪은 트러블슈팅 사례(증상 → 원인 → 조치)를 이 기술 노트에 순차적으로 덧붙일 예정입니다. 지금 겪고 있는 증상이 있다면 먼저 문의해 주세요.</span>
         </div>
       </div>
     </section>
