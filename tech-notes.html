@@ -1004,6 +1004,21 @@
       .brand { gap: 6px; }
     }
 
+    /* 내비게이션 5개 항목 대응 */
+    @media (min-width: 820px) and (max-width: 1120px) {
+      .nav-links a { font-size: 12.5px; padding: 7px 8px; }
+    }
+    @media (min-width: 820px) and (max-width: 900px) {
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a { padding: 4px 4px; }
+      .nav-links a.nav-point::before { display: none; }
+    }
+    @media (max-width: 400px) {
+      .nav-links a { font-size: 11.5px; padding: 3px 4px; letter-spacing: -0.02em; }
+    }
+
     .hidden { display: none !important; }
 
     /* ================= 기술 노트 (tech-notes.html) ================= */
@@ -1034,6 +1049,13 @@
     }
     @media (min-width: 820px) and (max-width: 900px) {
       .nav-cta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a { padding: 4px 4px; }
+      .nav-links a.nav-point::before { display: none; }
+    }
+    @media (max-width: 400px) {
+      .nav-links a { font-size: 11.5px; padding: 3px 4px; letter-spacing: -0.02em; }
     }
 
     /* ---- 선택 도식 ---- */
@@ -1458,6 +1480,7 @@
             <b>읽는 법</b>
             <span>가장 강하게 닿는 조건 하나를 먼저 고르세요. 두 가지 이상 겹치면 더 가혹한 조건을 기준으로 선택합니다.</span>
             <span>· 재질을 누르면 아래 상세 카드로 이동합니다.</span>
+            <span>· 금색은 특수·고기능 재질입니다.</span>
           </div>
         </div>
       </div>
