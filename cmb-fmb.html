@@ -150,7 +150,10 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- Noto Sans KR (Google Fonts · 400/500/700/800 · 가변 1파일) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" />
   <style>
     :root {
       color-scheme: light;
@@ -158,9 +161,9 @@
       --surface: #ffffff;
       --surface-2: #f0f6fd;
       --surface-3: #e8f2fe;
-      --ink: #0f1f33;
-      --ink-2: #465a70;
-      --ink-3: #71829a;
+      --ink: #0b1623;
+      --ink-2: #2b3a4a;
+      --ink-3: #475569;
       --line: rgba(15, 31, 51, 0.09);
       --line-2: rgba(15, 31, 51, 0.14);
       --brand: #0b3c74;
@@ -171,6 +174,7 @@
       --sky: #eaf5ff;
       --gold: #c97a08;
       --gold-soft: rgba(201, 122, 8, 0.1);
+      --gold-ink: #9a5c06; /* 주황빛 작은 글씨용 진한 톤 (대비 5.4:1) */
       --logo-blue: #1b3f96;
       --shadow: 0 6px 20px rgba(15, 31, 51, 0.05);
       --shadow-md: 0 12px 34px rgba(15, 31, 51, 0.08);
@@ -183,10 +187,9 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 76px;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -239,7 +242,7 @@
     .brand small {
       display: none;
       font-weight: 600;
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--ink-3);
       text-transform: uppercase;
@@ -435,7 +438,7 @@
       font-weight: 800;
     }
     .hero-badge b { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.35; }
-    .hero-badge span { font-size: 11.5px; color: var(--ink-3); }
+    .hero-badge span { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
 
     .stats-strip {
       display: grid;
@@ -464,7 +467,7 @@
       color: var(--brand);
     }
 
-    .stat-label { font-size: 12px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
+    .stat-label { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
 
     /* ---------- sections ---------- */
     section.block {
@@ -479,7 +482,7 @@
 
     .sec-head { margin-bottom: 24px; }
     .sec-tag {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -555,7 +558,7 @@
 
     .tl-year { font-weight: 800; font-size: 14px; color: var(--accent-deep); }
     .tl-text { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.5; }
-    .tl-date { font-size: 11.5px; color: var(--ink-3); margin-right: 5px; }
+    .tl-date { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-right: 5px; }
 
 
     /* ---------- supply & process & inquiry guide ---------- */
@@ -576,7 +579,7 @@
       box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04);
     }
     .supply-label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.04em;
@@ -616,7 +619,7 @@
       gap: 5px;
     }
     .proc-num {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent-deep);
       letter-spacing: 0.06em;
@@ -699,7 +702,7 @@
     .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .prod-code { font-size: 19px; font-weight: 800; color: var(--brand); letter-spacing: -0.01em; }
     .badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -707,7 +710,7 @@
       color: var(--accent-deep);
       white-space: nowrap;
     }
-    .badge.special { background: var(--gold-soft); color: var(--gold); }
+    .badge.special { background: var(--gold-soft); color: var(--gold-ink); }
     .prod-desc { font-size: 13.5px; color: var(--ink-2); flex: 1; line-height: 1.7; }
     .prod-use { font-size: 12.5px; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.6; }
     .prod-use b { color: var(--ink); }
@@ -763,19 +766,19 @@
       position: absolute;
       right: 6px;
       bottom: 6px;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      background: rgba(15, 31, 51, 0.55);
+      background: rgba(15, 31, 51, 0.72);
       border-radius: 999px;
       padding: 3px 8px;
       letter-spacing: 0.02em;
       pointer-events: none;
     }
 
-    .cap-num { font-size: 10.5px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
+    .cap-num { font-size: 12px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
     .cap-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
-    .cap-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .cap-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
 
     /* ---------- photo lightbox ---------- */
     .modal {
@@ -803,7 +806,7 @@
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      color: #0f1f33;
+      color: var(--ink);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
@@ -877,21 +880,22 @@
       background: #ffffff;
       border-top: 3px solid var(--accent);
     }
-    .modal-code { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
-    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: #0f1f33; }
-    .modal-info p { font-size: 13.5px; color: #465a70; line-height: 1.7; }
+    .modal-code { font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
+    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: var(--ink); }
+    .modal-info p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
     .modal-count {
+      font-weight: 500;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid rgba(15, 31, 51, 0.1);
-      font-size: 12px;
-      color: #71829a;
+      font-size: 12.5px;
+      color: var(--ink-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-source { font-size: 11.5px; color: #94a3b8; }
+    .modal-source { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
     body.modal-open { overflow: hidden; }
 
     /* ---------- contact ---------- */
@@ -904,7 +908,7 @@
 
     .info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
     .info-row { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .info-row span { font-size: 11.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
+    .info-row span { font-size: 12.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
     .info-row strong, .info-row a { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 
     .map-frame {
@@ -981,7 +985,7 @@
       html { scroll-padding-top: 116px; }
       .topbar-inner { flex-wrap: wrap; padding-top: 8px; padding-bottom: 0; min-height: 0; }
       .brand { order: 1; }
-      .nav-cta { display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
+      .nav-cta { font-weight: 700; display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
       .nav-links {
         order: 3;
         width: 100%;
@@ -1017,7 +1021,7 @@
       border: 1px solid var(--line-2);
       border-radius: 999px;
       background: var(--surface);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -1033,7 +1037,7 @@
     }
     .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
     .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
-    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 10px; }
+    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 11px; }
 
     @media (max-width: 640px) {
       /* nav + language switch share the second row, so the brand and phone stay on one line */
@@ -1071,11 +1075,11 @@
       .lang-switch { font-size: 12px; }
       .lang-switch a { height: auto; padding: 3px 4px; border-radius: 6px; }
       .lang-switch a.is-active { background: transparent; color: var(--accent-deep); }
-      .nav-cta { font-size: 11.5px; padding: 6px 10px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 6px 10px; }
     }
 
     @media (max-width: 400px) {
-      .nav-cta { font-size: 11px; padding: 5px 9px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 5px 9px; }
       .brand { gap: 6px; }
     }
 
@@ -1084,7 +1088,7 @@
     .mat-nav { background: #ffffff; border-bottom: 1px solid var(--line); }
     .mat-nav-inner { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 9px 18px; }
     .mat-nav-inner::-webkit-scrollbar { display: none; }
-    .mat-nav-label { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; margin-right: 2px; }
+    .mat-nav-label { flex: none; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; margin-right: 2px; }
     .mat-chip { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
     .mat-chip:hover { border-color: var(--accent); color: var(--accent-deep); background: #fff; }
     .mat-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(11, 60, 116, 0.18); }
@@ -1098,7 +1102,7 @@
     .hero.detail { padding: 20px 0 44px; }
     .hero.detail .hero-media { aspect-ratio: 4 / 3; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 22px; }
-    .badge-row .badge { background: #fff; border: 1px solid var(--accent-soft-2); font-size: 11.5px; padding: 4px 10px; }
+    .badge-row .badge { font-weight: 700; background: #fff; border: 1px solid var(--accent-soft-2); font-size: 12px; padding: 4px 10px; }
     .badge-row .badge.special { background: var(--gold-soft); border-color: rgba(201, 122, 8, 0.22); }
 
     .scope-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
@@ -1111,7 +1115,7 @@
     table.spec td b { color: var(--ink); font-weight: 700; }
     @media (max-width: 560px) {
       table.spec { min-width: 0; font-size: 13px; }
-      table.spec th { width: 80px; white-space: normal; padding: 10px; font-size: 11.5px; }
+      table.spec th { font-weight: 800; width: 80px; white-space: normal; padding: 10px; font-size: 12px; }
       table.spec td { padding: 10px 12px; }
     }
     .side-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -1122,7 +1126,7 @@
     .part-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 720px) { .part-grid { grid-template-columns: repeat(2, 1fr); } }
     .part-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
-    .part-tag { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-deep); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
+    .part-tag { align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-deep); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
     .part-card h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
     .part-card p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
     .pt { margin-top: auto; font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 8px; padding: 9px 11px; line-height: 1.6; }
@@ -1134,11 +1138,11 @@
     .fac-media { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--surface-2); cursor: zoom-in; overflow: hidden; font-family: inherit; }
     .fac-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
     .fac-media:hover img { transform: scale(1.04); }
-    .fac-zoom { position: absolute; right: 6px; bottom: 6px; font-size: 10.5px; font-weight: 700; color: #fff; background: rgba(15, 31, 51, 0.55); border-radius: 999px; padding: 3px 8px; }
+    .fac-zoom { position: absolute; right: 6px; bottom: 6px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(15, 31, 51, 0.72); border-radius: 999px; padding: 3px 8px; }
     .fac-fig figcaption { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
-    .fac-code { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
+    .fac-code { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
     .fac-fig figcaption strong { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.35; }
-    .fac-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .fac-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
 
     .faq { display: flex; flex-direction: column; gap: 10px; max-width: 880px; }
     details.qa { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04); }
@@ -1173,7 +1177,7 @@
     .rel-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04); transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s; }
     .rel-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(26, 111, 224, 0.14); }
     .rel-card b { display: block; font-size: 13.5px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
-    .rel-card span { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+    .rel-card span { font-weight: 500; display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
 
     .img-modal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .img-modal[hidden] { display: none; }
@@ -1195,7 +1199,7 @@
       .nav-links a.nav-point::before { display: none; }
     }
     @media (max-width: 400px) {
-      .nav-links a { font-size: 11.5px; padding: 3px 4px; letter-spacing: -0.02em; }
+      .nav-links a { font-weight: 600; font-size: 12px; padding: 3px 4px; letter-spacing: 0; }
     }
 
 </style>
@@ -1204,7 +1208,7 @@
 <header class="topbar">
     <div class="container topbar-inner">
       <a href="index.html#top" class="brand">
-        <span class="brand-logo"><img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="106" height="32" /></span>
+        <span class="brand-logo"><img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="1200" height="810" /></span>
         <span class="brand-text">
           <span>삼포화학공업(주)</span>
           <small>SAMPO CHEMICAL IND. CO., LTD.</small>
@@ -1466,7 +1470,7 @@
 <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" />
+        <img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="1200" height="810" />
         <strong>삼포화학공업(주)</strong>
       </div>
       <div>대표자 : 이홍규 &nbsp;|&nbsp; 인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</div>

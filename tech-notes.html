@@ -88,7 +88,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- Noto Sans KR (Google Fonts · 400/500/700/800 · 가변 1파일) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" />
   <style>
     :root {
       color-scheme: light;
@@ -96,9 +99,9 @@
       --surface: #ffffff;
       --surface-2: #f0f6fd;
       --surface-3: #e8f2fe;
-      --ink: #0f1f33;
-      --ink-2: #465a70;
-      --ink-3: #71829a;
+      --ink: #0b1623;
+      --ink-2: #2b3a4a;
+      --ink-3: #475569;
       --line: rgba(15, 31, 51, 0.09);
       --line-2: rgba(15, 31, 51, 0.14);
       --brand: #0b3c74;
@@ -109,6 +112,7 @@
       --sky: #eaf5ff;
       --gold: #c97a08;
       --gold-soft: rgba(201, 122, 8, 0.1);
+      --gold-ink: #9a5c06; /* 주황빛 작은 글씨용 진한 톤 (대비 5.4:1) */
       --logo-blue: #1b3f96;
       --shadow: 0 6px 20px rgba(15, 31, 51, 0.05);
       --shadow-md: 0 12px 34px rgba(15, 31, 51, 0.08);
@@ -121,10 +125,9 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 76px;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -177,7 +180,7 @@
     .brand small {
       display: none;
       font-weight: 600;
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--ink-3);
       text-transform: uppercase;
@@ -373,7 +376,7 @@
       font-weight: 800;
     }
     .hero-badge b { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.35; }
-    .hero-badge span { font-size: 11.5px; color: var(--ink-3); }
+    .hero-badge span { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
 
     .stats-strip {
       display: grid;
@@ -402,7 +405,7 @@
       color: var(--brand);
     }
 
-    .stat-label { font-size: 12px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
+    .stat-label { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
 
     /* ---------- sections ---------- */
     section.block {
@@ -417,7 +420,7 @@
 
     .sec-head { margin-bottom: 24px; }
     .sec-tag {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -493,7 +496,7 @@
 
     .tl-year { font-weight: 800; font-size: 14px; color: var(--accent-deep); }
     .tl-text { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.5; }
-    .tl-date { font-size: 11.5px; color: var(--ink-3); margin-right: 5px; }
+    .tl-date { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-right: 5px; }
 
 
     /* ---------- supply & process & inquiry guide ---------- */
@@ -514,7 +517,7 @@
       box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04);
     }
     .supply-label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.04em;
@@ -554,7 +557,7 @@
       gap: 5px;
     }
     .proc-num {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent-deep);
       letter-spacing: 0.06em;
@@ -637,7 +640,7 @@
     .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .prod-code { font-size: 19px; font-weight: 800; color: var(--brand); letter-spacing: -0.01em; }
     .badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -645,7 +648,7 @@
       color: var(--accent-deep);
       white-space: nowrap;
     }
-    .badge.special { background: var(--gold-soft); color: var(--gold); }
+    .badge.special { background: var(--gold-soft); color: var(--gold-ink); }
     .prod-desc { font-size: 13.5px; color: var(--ink-2); flex: 1; line-height: 1.7; }
     .prod-use { font-size: 12.5px; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.6; }
     .prod-use b { color: var(--ink); }
@@ -703,19 +706,19 @@
       position: absolute;
       right: 6px;
       bottom: 6px;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      background: rgba(15, 31, 51, 0.55);
+      background: rgba(15, 31, 51, 0.72);
       border-radius: 999px;
       padding: 3px 8px;
       letter-spacing: 0.02em;
       pointer-events: none;
     }
 
-    .cap-num { font-size: 10.5px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
+    .cap-num { font-size: 12px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
     .cap-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
-    .cap-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .cap-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
 
     /* ---------- photo lightbox ---------- */
     .modal {
@@ -743,7 +746,7 @@
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      color: #0f1f33;
+      color: var(--ink);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
@@ -817,21 +820,22 @@
       background: #ffffff;
       border-top: 3px solid var(--accent);
     }
-    .modal-code { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
-    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: #0f1f33; }
-    .modal-info p { font-size: 13.5px; color: #465a70; line-height: 1.7; }
+    .modal-code { font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
+    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: var(--ink); }
+    .modal-info p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
     .modal-count {
+      font-weight: 500;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid rgba(15, 31, 51, 0.1);
-      font-size: 12px;
-      color: #71829a;
+      font-size: 12.5px;
+      color: var(--ink-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-source { font-size: 11.5px; color: #94a3b8; }
+    .modal-source { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
     body.modal-open { overflow: hidden; }
 
     /* ---------- contact ---------- */
@@ -844,7 +848,7 @@
 
     .info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
     .info-row { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .info-row span { font-size: 11.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
+    .info-row span { font-size: 12.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
     .info-row strong, .info-row a { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 
     .map-frame {
@@ -921,7 +925,7 @@
       html { scroll-padding-top: 116px; }
       .topbar-inner { flex-wrap: wrap; padding-top: 8px; padding-bottom: 0; min-height: 0; }
       .brand { order: 1; }
-      .nav-cta { display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
+      .nav-cta { font-weight: 700; display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
       .nav-links {
         order: 3;
         width: 100%;
@@ -956,7 +960,7 @@
       border: 1px solid var(--line-2);
       border-radius: 999px;
       background: var(--surface);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -972,7 +976,7 @@
     }
     .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
     .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
-    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 10px; }
+    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 11px; }
 
     @media (max-width: 640px) {
       /* nav + language switch share the second row, so the brand and phone stay on one line */
@@ -1010,11 +1014,11 @@
       .lang-switch { font-size: 12px; }
       .lang-switch a { height: auto; padding: 3px 4px; border-radius: 6px; }
       .lang-switch a.is-active { background: transparent; color: var(--accent-deep); }
-      .nav-cta { font-size: 11.5px; padding: 6px 10px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 6px 10px; }
     }
 
     @media (max-width: 400px) {
-      .nav-cta { font-size: 11px; padding: 5px 9px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 5px 9px; }
       .brand { gap: 6px; }
     }
 
@@ -1030,7 +1034,7 @@
       .nav-links a.nav-point::before { display: none; }
     }
     @media (max-width: 400px) {
-      .nav-links a { font-size: 11.5px; padding: 3px 4px; letter-spacing: -0.02em; }
+      .nav-links a { font-weight: 600; font-size: 12px; padding: 3px 4px; letter-spacing: 0; }
     }
 
     .hidden { display: none !important; }
@@ -1039,7 +1043,7 @@
     .mat-nav { background: #ffffff; border-bottom: 1px solid var(--line); }
     .mat-nav-inner { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 9px 18px; }
     .mat-nav-inner::-webkit-scrollbar { display: none; }
-    .mat-nav-label { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; margin-right: 2px; }
+    .mat-nav-label { flex: none; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase; margin-right: 2px; }
     .mat-chip { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink-2); padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
     .mat-chip:hover { border-color: var(--accent); color: var(--accent-deep); background: #fff; }
     .mat-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(11, 60, 116, 0.18); }
@@ -1054,7 +1058,7 @@
     .hero.detail .hero-media { aspect-ratio: 4 / 3; }
     .hero.detail .hero-media img { object-position: 56% 44%; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; }
-    .badge-row .badge { background: #fff; border: 1px solid var(--accent-soft-2); font-size: 11.5px; padding: 4px 10px; }
+    .badge-row .badge { font-weight: 700; background: #fff; border: 1px solid var(--accent-soft-2); font-size: 12px; padding: 4px 10px; }
     .badge-row .badge.special { background: var(--gold-soft); border-color: rgba(201, 122, 8, 0.22); }
 
     /* 내비게이션 5개 항목 대응 */
@@ -1069,19 +1073,19 @@
       .nav-links a.nav-point::before { display: none; }
     }
     @media (max-width: 400px) {
-      .nav-links a { font-size: 11.5px; padding: 3px 4px; letter-spacing: -0.02em; }
+      .nav-links a { font-weight: 600; font-size: 12px; padding: 3px 4px; letter-spacing: 0; }
     }
 
     /* ---- 선택 도식 ---- */
     .figure { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 10px; }
     @media (min-width: 700px) { .figure { padding: 18px 20px 14px; } }
     .figure-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .flow-svg { display: block; width: 100%; height: auto; font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif; }
+    .flow-svg { display: block; width: 100%; height: auto; font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
     .flow-svg a rect { transition: fill .15s, stroke .15s; }
     .flow-svg a:hover rect { fill: #e9f4ff; stroke: var(--accent); }
-    .fig-cap { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 11.5px; color: var(--ink-3); padding: 10px 4px 2px; line-height: 1.55; }
+    .fig-cap { font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 12.5px; color: var(--ink-3); padding: 10px 4px 2px; line-height: 1.55; }
     .fig-cap b { color: var(--ink-2); font-weight: 700; }
-    .scroll-hint { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--accent-deep); background: var(--accent-soft); border-radius: 999px; padding: 3px 9px; }
+    .scroll-hint { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--accent-deep); background: var(--accent-soft); border-radius: 999px; padding: 3px 9px; }
     .flow-desktop { display: none; }
     .flow-mobile { display: block; }
     .flow-svg { min-width: 760px; }
@@ -1090,10 +1094,10 @@
     .flow-m { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .flow-m > li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; }
     .flow-q { display: flex; align-items: baseline; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--brand); letter-spacing: -0.01em; margin-bottom: 3px; }
-    .flow-q i { font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-    .flow-sub { font-size: 11.5px; color: var(--ink-3); margin-bottom: 8px; }
+    .flow-q i { font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .flow-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; }
     .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mat-link { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 10px; }
+    .mat-link { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 10px; }
     .mat-link b { color: var(--brand); font-weight: 800; }
     .mat-link:hover { border-color: var(--accent); color: var(--accent-deep); }
 
@@ -1101,45 +1105,46 @@
     .tempmap { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 16px 6px; }
     .tm-scale { display: grid; grid-template-columns: 74px 1fr; gap: 10px; margin-bottom: 4px; }
     .tm-axis { position: relative; height: 16px; }
-    .tm-tick { position: absolute; top: 0; font-size: 10px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+    .tm-tick { position: absolute; top: 0; font-size: 12px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
     .tm-tick.z { color: var(--accent-deep); }
     .tm-row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; padding: 4px 0; }
     .tm-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-    .tm-name span { display: block; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+    .tm-name span { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
     .tm-rail { position: relative; height: 20px; border-radius: 6px; background: var(--surface-2); }
     .tm-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
     .tm-grid.z { background: var(--line-2); }
     .tm-bar { position: absolute; top: 5px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #7db4f0 0%, var(--accent) 65%, var(--accent-deep) 100%); box-shadow: 0 1px 4px rgba(26, 111, 224, 0.25); }
     .tm-bar.prem { background: linear-gradient(90deg, #e0a33a 0%, var(--gold) 100%); box-shadow: 0 1px 4px rgba(201, 122, 8, 0.25); }
     @media (max-width: 420px) {
-      .tm-scale, .tm-row { grid-template-columns: 58px 1fr; gap: 8px; }
-      .tm-name { font-size: 11px; }
-      .tm-name span { font-size: 9px; }
+      .tempmap { padding: 14px 12px 6px; }
+      .tm-scale, .tm-row { grid-template-columns: 68px 1fr; gap: 8px; }
+      .tm-name { font-size: 12px; }
+      .tm-name span { font-weight: 600; font-size: 11px; }
     }
 
     /* ---- 비교표 ---- */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
     table.cmp { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 13px; }
-    table.cmp thead th { position: relative; text-align: left; padding: 11px 12px; background: var(--surface-2); color: var(--brand); font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; border-bottom: 1px solid var(--line); white-space: nowrap; }
-    table.cmp thead th small { display: block; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+    table.cmp thead th { position: relative; text-align: left; padding: 11px 12px; background: var(--surface-2); color: var(--brand); font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.cmp thead th small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
     table.cmp tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; line-height: 1.5; }
     table.cmp tbody tr:last-child td { border-bottom: 0; }
     table.cmp tbody tr:hover td { background: #fbfdff; }
     table.cmp td.name { white-space: nowrap; }
     table.cmp td.name b { display: block; font-size: 13.5px; font-weight: 800; color: var(--brand); }
-    table.cmp td.name span { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+    table.cmp td.name span { font-size: 12px; color: var(--ink-3); font-weight: 600; }
     table.cmp td.temp { font-weight: 700; color: var(--ink); white-space: nowrap; }
     .r-on { color: var(--accent); letter-spacing: 0.5px; }
     .r-off { color: #cfd9e5; letter-spacing: 0.5px; }
     .lvl { display: inline-flex; gap: 3px; vertical-align: middle; }
     .lvl i { width: 7px; height: 12px; border-radius: 2px; background: #e2eaf3; display: block; }
     .lvl i.on { background: var(--accent); }
-    .cmp-note { font-size: 11.5px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+    .cmp-note { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
     .hint-sm { display: none; margin-bottom: 8px; }
     @media (max-width: 760px) { .hint-sm { display: inline-flex; } }
     @media (max-width: 480px) {
-      .tm-tick { font-size: 9.5px; }
-      .tm-tick.sm-hide { display: none; }
+      .tm-tick { font-weight: 700; font-size: 11px; }
+      .tm-tick.sm-hide, .tm-tick:first-child { display: none; }
     }
 
     /* ---- 용어 풀이 ---- */
@@ -1148,7 +1153,7 @@
     @media (min-width: 960px) { .gloss-grid { grid-template-columns: repeat(4, 1fr); } }
     .gloss { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; box-shadow: 0 3px 10px rgba(15, 31, 51, 0.03); }
     .gloss b { display: block; font-size: 12.5px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
-    .gloss span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+    .gloss span { font-weight: 400; display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
     /* ---- 재질 카드 (압축형 · 다리 역할) ---- */
     .mat-list { display: grid; grid-template-columns: 1fr; gap: 11px; }
@@ -1158,12 +1163,12 @@
     .mat-card:hover { border-color: #c4dbf5; box-shadow: 0 10px 24px rgba(26, 111, 224, 0.1); }
     .mat-top { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
     .mat-code { font-size: 17px; font-weight: 800; color: var(--brand); letter-spacing: -0.02em; line-height: 1.2; }
-    .mat-kr { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+    .mat-kr { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
     .mat-like { font-size: 13px; color: var(--ink); line-height: 1.65; margin-bottom: 9px; letter-spacing: -0.01em; }
     .mat-miss { font-size: 12.5px; color: var(--ink-2); line-height: 1.62; background: #fdf8ee; border: 1px solid #f3e5cb; border-radius: 10px; padding: 9px 11px; }
-    .mat-lbl { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent); background: #eaf5ff; border-radius: 5px; padding: 2px 6px; margin-right: 6px; vertical-align: 1px; }
-    .mat-miss .mat-lbl { color: var(--gold); background: #fbf0d8; }
-    .mat-go { margin-top: auto; padding-top: 10px; align-self: flex-start; font-size: 12px; font-weight: 800; color: var(--accent-deep); border-bottom: 1px solid transparent; }
+    .mat-lbl { display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent-deep); background: #eaf5ff; border-radius: 5px; padding: 2px 6px; margin-right: 6px; vertical-align: 1px; }
+    .mat-miss .mat-lbl { color: var(--gold-ink); background: #fbf0d8; }
+    .mat-go { margin-top: auto; padding-top: 10px; align-self: flex-start; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); border-bottom: 1px solid transparent; }
     .mat-go:hover { border-bottom-color: currentColor; }
 
     /* ---- 향후 사례 안내 ---- */
@@ -1178,9 +1183,9 @@
     .fac-media { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--surface-2); overflow: hidden; }
     .fac-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .fac-fig figcaption { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
-    .fac-code { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
+    .fac-code { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
     .fac-fig figcaption strong { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.35; }
-    .fac-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .fac-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
 
     /* ---- FAQ ---- */
     .faq { display: flex; flex-direction: column; gap: 10px; max-width: 880px; }
@@ -1216,7 +1221,7 @@
     .rel-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04); transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s; }
     .rel-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(26, 111, 224, 0.14); }
     .rel-card b { display: block; font-size: 13px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
-    .rel-card span { display: block; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+    .rel-card span { font-weight: 500; display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
 
   </style>
 </head>
@@ -1224,7 +1229,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="index.html#top" class="brand">
-        <span class="brand-logo"><img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="106" height="32" /></span>
+        <span class="brand-logo"><img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="1200" height="810" /></span>
         <span class="brand-text">
           <span>삼포화학공업(주)</span>
           <small>SAMPO CHEMICAL IND. CO., LTD.</small>
@@ -1366,123 +1371,123 @@
 <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b9d2ee"/></marker></defs>
 <rect x="0" y="24" width="210" height="64" rx="14" fill="#eaf5ff" stroke="#cfe2f7"/>
 <circle cx="26" cy="46" r="10" fill="#1a6fe0"/>
-<text x="26" y="50" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">1</text>
+<text x="26" y="50" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">1</text>
 <text x="44" y="51" font-size="14.5" font-weight="800" fill="#0b3c74">기름·연료가 닿는다</text>
-<text x="26" y="72" font-size="11" font-weight="600" fill="#71829a">내유성이 가장 중요</text>
+<text x="26" y="72" font-size="12" font-weight="600" fill="#475569">내유성이 가장 중요</text>
 <path d="M 210 56.0 H 288" stroke="#b9d2ee" stroke-width="1.6" fill="none" marker-end="url(#arw)"/>
 <a href="#m-nbr">
 <rect x="300" y="27" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="316" cy="49" r="3.5" fill="#1a6fe0"/>
 <text x="328" y="46" font-size="14.5" font-weight="800" fill="#0b3c74">NBR</text>
-<text x="328" y="65" font-size="11" font-weight="600" fill="#5c7189">일반 오일·연료</text>
+<text x="328" y="65" font-size="12" font-weight="600" fill="#45566b">일반 오일·연료</text>
 </a>
 <a href="#m-hnbr">
 <rect x="476" y="27" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="492" cy="49" r="3.5" fill="#c97a08"/>
 <text x="504" y="46" font-size="14.5" font-weight="800" fill="#a3620a">H-NBR</text>
-<text x="504" y="65" font-size="11" font-weight="600" fill="#5c7189">고온·고압 오일</text>
+<text x="504" y="65" font-size="12" font-weight="600" fill="#45566b">고온·고압 오일</text>
 </a>
 <a href="#m-acm">
 <rect x="652" y="27" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="668" cy="49" r="3.5" fill="#c97a08"/>
 <text x="680" y="46" font-size="14.5" font-weight="800" fill="#a3620a">ACM</text>
-<text x="680" y="65" font-size="11" font-weight="600" fill="#5c7189">고온 엔진·미션 오일</text>
+<text x="680" y="65" font-size="12" font-weight="600" fill="#45566b">고온 엔진·미션 오일</text>
 </a>
 <a href="#m-fkm">
 <rect x="828" y="27" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="844" cy="49" r="3.5" fill="#c97a08"/>
 <text x="856" y="46" font-size="14.5" font-weight="800" fill="#a3620a">FKM</text>
-<text x="856" y="65" font-size="11" font-weight="600" fill="#5c7189">초고온·강한 약품</text>
+<text x="856" y="65" font-size="12" font-weight="600" fill="#45566b">초고온·강한 약품</text>
 </a>
 <rect x="0" y="142" width="210" height="64" rx="14" fill="#eaf5ff" stroke="#cfe2f7"/>
 <circle cx="26" cy="164" r="10" fill="#1a6fe0"/>
-<text x="26" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2</text>
+<text x="26" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">2</text>
 <text x="44" y="169" font-size="14.5" font-weight="800" fill="#0b3c74">150℃ 이상 고온이다</text>
-<text x="26" y="190" font-size="11" font-weight="600" fill="#71829a">열이 먼저</text>
+<text x="26" y="190" font-size="12" font-weight="600" fill="#475569">열이 먼저</text>
 <path d="M 210 174.0 H 288" stroke="#b9d2ee" stroke-width="1.6" fill="none" marker-end="url(#arw)"/>
 <a href="#m-fkm">
 <rect x="300" y="145" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="316" cy="167" r="3.5" fill="#c97a08"/>
 <text x="328" y="164" font-size="14.5" font-weight="800" fill="#a3620a">FKM</text>
-<text x="328" y="183" font-size="11" font-weight="600" fill="#5c7189">200℃↑ · 최고 내열</text>
+<text x="328" y="183" font-size="12" font-weight="600" fill="#45566b">200℃↑ · 최고 내열</text>
 </a>
 <a href="#m-vmq">
 <rect x="476" y="145" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="492" cy="167" r="3.5" fill="#c97a08"/>
 <text x="504" y="164" font-size="14.5" font-weight="800" fill="#a3620a">VMQ</text>
-<text x="504" y="183" font-size="11" font-weight="600" fill="#5c7189">200℃↑ · 유연·절연</text>
+<text x="504" y="183" font-size="12" font-weight="600" fill="#45566b">200℃↑ · 유연·절연</text>
 </a>
 <a href="#m-hnbr">
 <rect x="652" y="145" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="668" cy="167" r="3.5" fill="#c97a08"/>
 <text x="680" y="164" font-size="14.5" font-weight="800" fill="#a3620a">H-NBR</text>
-<text x="680" y="183" font-size="11" font-weight="600" fill="#5c7189">150℃ · 내유 겸용</text>
+<text x="680" y="183" font-size="12" font-weight="600" fill="#45566b">150℃ · 내유 겸용</text>
 </a>
 <a href="#m-epdm">
 <rect x="828" y="145" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="844" cy="167" r="3.5" fill="#1a6fe0"/>
 <text x="856" y="164" font-size="14.5" font-weight="800" fill="#0b3c74">EPDM</text>
-<text x="856" y="183" font-size="11" font-weight="600" fill="#5c7189">150℃ · 스팀·물</text>
+<text x="856" y="183" font-size="12" font-weight="600" fill="#45566b">150℃ · 스팀·물</text>
 </a>
 <rect x="0" y="260" width="210" height="64" rx="14" fill="#eaf5ff" stroke="#cfe2f7"/>
 <circle cx="26" cy="282" r="10" fill="#1a6fe0"/>
-<text x="26" y="286" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">3</text>
+<text x="26" y="286" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">3</text>
 <text x="44" y="287" font-size="14.5" font-weight="800" fill="#0b3c74">야외·햇빛·오존·물</text>
-<text x="26" y="308" font-size="11" font-weight="600" fill="#71829a">실외 노출</text>
+<text x="26" y="308" font-size="12" font-weight="600" fill="#475569">실외 노출</text>
 <path d="M 210 292.0 H 288" stroke="#b9d2ee" stroke-width="1.6" fill="none" marker-end="url(#arw)"/>
 <a href="#m-epdm">
 <rect x="300" y="263" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="316" cy="285" r="3.5" fill="#1a6fe0"/>
 <text x="328" y="282" font-size="14.5" font-weight="800" fill="#0b3c74">EPDM</text>
-<text x="328" y="301" font-size="11" font-weight="600" fill="#5c7189">야외 최적 · 장기 노출</text>
+<text x="328" y="301" font-size="12" font-weight="600" fill="#45566b">야외 최적 · 장기 노출</text>
 </a>
 <a href="#m-cr">
 <rect x="476" y="263" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="492" cy="285" r="3.5" fill="#1a6fe0"/>
 <text x="504" y="282" font-size="14.5" font-weight="800" fill="#0b3c74">CR</text>
-<text x="504" y="301" font-size="11" font-weight="600" fill="#5c7189">난연 · 범용</text>
+<text x="504" y="301" font-size="12" font-weight="600" fill="#45566b">난연 · 범용</text>
 </a>
 <a href="#m-vmq">
 <rect x="652" y="263" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="668" cy="285" r="3.5" fill="#c97a08"/>
 <text x="680" y="282" font-size="14.5" font-weight="800" fill="#a3620a">VMQ</text>
-<text x="680" y="301" font-size="11" font-weight="600" fill="#5c7189">투명 · 위생</text>
+<text x="680" y="301" font-size="12" font-weight="600" fill="#45566b">투명 · 위생</text>
 </a>
 <rect x="0" y="378" width="210" height="64" rx="14" fill="#eaf5ff" stroke="#cfe2f7"/>
 <circle cx="26" cy="400" r="10" fill="#1a6fe0"/>
-<text x="26" y="404" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">4</text>
+<text x="26" y="404" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">4</text>
 <text x="44" y="405" font-size="14.5" font-weight="800" fill="#0b3c74">식품·의료·초저온·절연</text>
-<text x="26" y="426" font-size="11" font-weight="600" fill="#71829a">안전·극저온</text>
+<text x="26" y="426" font-size="12" font-weight="600" fill="#475569">안전·극저온</text>
 <path d="M 210 410.0 H 288" stroke="#b9d2ee" stroke-width="1.6" fill="none" marker-end="url(#arw)"/>
 <a href="#m-vmq">
 <rect x="300" y="381" width="164" height="58" rx="12" fill="#fdf6ea" stroke="#efd6a8"/>
 <circle cx="316" cy="403" r="3.5" fill="#c97a08"/>
 <text x="328" y="400" font-size="14.5" font-weight="800" fill="#a3620a">VMQ</text>
-<text x="328" y="419" font-size="11" font-weight="600" fill="#5c7189">-55℃에서도 유연</text>
+<text x="328" y="419" font-size="12" font-weight="600" fill="#45566b">-55℃에서도 유연</text>
 </a>
 <a href="#m-epdm">
 <rect x="476" y="381" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="492" cy="403" r="3.5" fill="#1a6fe0"/>
 <text x="504" y="400" font-size="14.5" font-weight="800" fill="#0b3c74">EPDM</text>
-<text x="504" y="419" font-size="11" font-weight="600" fill="#5c7189">물·스팀 위생 배관</text>
+<text x="504" y="419" font-size="12" font-weight="600" fill="#45566b">물·스팀 위생 배관</text>
 </a>
 <rect x="0" y="496" width="210" height="64" rx="14" fill="#eaf5ff" stroke="#cfe2f7"/>
 <circle cx="26" cy="518" r="10" fill="#1a6fe0"/>
-<text x="26" y="522" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">5</text>
+<text x="26" y="522" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">5</text>
 <text x="44" y="523" font-size="14.5" font-weight="800" fill="#0b3c74">탄성·강도·가성비 / 반제품</text>
-<text x="26" y="544" font-size="11" font-weight="600" fill="#71829a">범용·소재</text>
+<text x="26" y="544" font-size="12" font-weight="600" fill="#475569">범용·소재</text>
 <path d="M 210 528.0 H 288" stroke="#b9d2ee" stroke-width="1.6" fill="none" marker-end="url(#arw)"/>
 <a href="#m-nr">
 <rect x="300" y="499" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="316" cy="521" r="3.5" fill="#1a6fe0"/>
 <text x="328" y="518" font-size="14.5" font-weight="800" fill="#0b3c74">NR·SBR·BR</text>
-<text x="328" y="537" font-size="11" font-weight="600" fill="#5c7189">방진·롤러·매트</text>
+<text x="328" y="537" font-size="12" font-weight="600" fill="#45566b">방진·롤러·매트</text>
 </a>
 <a href="#m-cmb">
 <rect x="476" y="499" width="164" height="58" rx="12" fill="#ffffff" stroke="#d8e6f6"/>
 <circle cx="492" cy="521" r="3.5" fill="#1a6fe0"/>
 <text x="504" y="518" font-size="14.5" font-weight="800" fill="#0b3c74">CMB·FMB</text>
-<text x="504" y="537" font-size="11" font-weight="600" fill="#5c7189">프레스 성형용 반제품</text>
+<text x="504" y="537" font-size="12" font-weight="600" fill="#45566b">프레스 성형용 반제품</text>
 </a>
 </svg>
             </div>
@@ -1789,7 +1794,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" />
+        <img src="images/logo-sprc.png" alt="삼포화학공업(주) SPRC 로고" width="1200" height="810" />
         <strong>삼포화학공업(주)</strong>
       </div>
       <div>대표자 : 이홍규 &nbsp;|&nbsp; 인천광역시 남동구 남동동로 64번길 41 (남동공단 152B 10L)</div>

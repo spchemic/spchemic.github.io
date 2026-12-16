@@ -55,7 +55,10 @@
     "knowsAbout": ["NBR", "EPDM", "CMB", "FMB", "NR", "SBR", "BR", "CR", "ACM", "AEM", "FKM", "H-NBR", "VMQ", "rubber compound", "rubber compounding"]
   }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- Noto Sans KR (Google Fonts · 400/500/700/800 · 가변 1파일) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" />
   <style>
     :root {
       color-scheme: light;
@@ -63,9 +66,9 @@
       --surface: #ffffff;
       --surface-2: #f0f6fd;
       --surface-3: #e8f2fe;
-      --ink: #0f1f33;
-      --ink-2: #465a70;
-      --ink-3: #71829a;
+      --ink: #0b1623;
+      --ink-2: #2b3a4a;
+      --ink-3: #475569;
       --line: rgba(15, 31, 51, 0.09);
       --line-2: rgba(15, 31, 51, 0.14);
       --brand: #0b3c74;
@@ -76,6 +79,7 @@
       --sky: #eaf5ff;
       --gold: #c97a08;
       --gold-soft: rgba(201, 122, 8, 0.1);
+      --gold-ink: #9a5c06; /* 주황빛 작은 글씨용 진한 톤 (대비 5.4:1) */
       --logo-blue: #1b3f96;
       --shadow: 0 6px 20px rgba(15, 31, 51, 0.05);
       --shadow-md: 0 12px 34px rgba(15, 31, 51, 0.08);
@@ -88,10 +92,9 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 76px;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -144,7 +147,7 @@
     .brand small {
       display: none;
       font-weight: 600;
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--ink-3);
       text-transform: uppercase;
@@ -340,7 +343,7 @@
       font-weight: 800;
     }
     .hero-badge b { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.35; }
-    .hero-badge span { font-size: 11.5px; color: var(--ink-3); }
+    .hero-badge span { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
 
     .stats-strip {
       display: grid;
@@ -369,7 +372,7 @@
       color: var(--brand);
     }
 
-    .stat-label { font-size: 12px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
+    .stat-label { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
 
     /* ---------- sections ---------- */
     section.block {
@@ -384,7 +387,7 @@
 
     .sec-head { margin-bottom: 24px; }
     .sec-tag {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -460,7 +463,7 @@
 
     .tl-year { font-weight: 800; font-size: 14px; color: var(--accent-deep); }
     .tl-text { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.5; }
-    .tl-date { font-size: 11.5px; color: var(--ink-3); margin-right: 5px; }
+    .tl-date { font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-right: 5px; }
 
 
     /* ---------- supply & process & inquiry guide ---------- */
@@ -481,7 +484,7 @@
       box-shadow: 0 4px 14px rgba(15, 31, 51, 0.04);
     }
     .supply-label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.04em;
@@ -521,7 +524,7 @@
       gap: 5px;
     }
     .proc-num {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent-deep);
       letter-spacing: 0.06em;
@@ -604,7 +607,7 @@
     .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .prod-code { font-size: 19px; font-weight: 800; color: var(--brand); letter-spacing: -0.01em; }
     .badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -612,7 +615,7 @@
       color: var(--accent-deep);
       white-space: nowrap;
     }
-    .badge.special { background: var(--gold-soft); color: var(--gold); }
+    .badge.special { background: var(--gold-soft); color: var(--gold-ink); }
     .prod-desc { font-size: 13.5px; color: var(--ink-2); flex: 1; line-height: 1.7; }
     .prod-use { font-size: 12.5px; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.6; }
     .prod-use b { color: var(--ink); }
@@ -670,19 +673,19 @@
       position: absolute;
       right: 6px;
       bottom: 6px;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      background: rgba(15, 31, 51, 0.55);
+      background: rgba(15, 31, 51, 0.72);
       border-radius: 999px;
       padding: 3px 8px;
       letter-spacing: 0.02em;
       pointer-events: none;
     }
 
-    .cap-num { font-size: 10.5px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
+    .cap-num { font-size: 12px; color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
     .cap-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
-    .cap-sub { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .cap-sub { font-weight: 500; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
 
     /* ---------- photo lightbox ---------- */
     .modal {
@@ -710,7 +713,7 @@
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      color: #0f1f33;
+      color: var(--ink);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
@@ -784,21 +787,22 @@
       background: #ffffff;
       border-top: 3px solid var(--accent);
     }
-    .modal-code { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
-    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: #0f1f33; }
-    .modal-info p { font-size: 13.5px; color: #465a70; line-height: 1.7; }
+    .modal-code { font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-deep); }
+    .modal-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; color: var(--ink); }
+    .modal-info p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
     .modal-count {
+      font-weight: 500;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid rgba(15, 31, 51, 0.1);
-      font-size: 12px;
-      color: #71829a;
+      font-size: 12.5px;
+      color: var(--ink-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-source { font-size: 11.5px; color: #94a3b8; }
+    .modal-source { font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
     body.modal-open { overflow: hidden; }
 
     /* ---------- contact ---------- */
@@ -811,7 +815,7 @@
 
     .info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
     .info-row { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .info-row span { font-size: 11.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
+    .info-row span { font-size: 12.5px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.06em; }
     .info-row strong, .info-row a { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 
     .map-frame {
@@ -888,7 +892,7 @@
       html { scroll-padding-top: 116px; }
       .topbar-inner { flex-wrap: wrap; padding-top: 8px; padding-bottom: 0; min-height: 0; }
       .brand { order: 1; }
-      .nav-cta { display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
+      .nav-cta { font-weight: 700; display: inline-flex; order: 2; margin-left: auto; font-size: 12px; padding: 6px 12px; }
       .nav-links {
         order: 3;
         width: 100%;
@@ -923,7 +927,7 @@
       border: 1px solid var(--line-2);
       border-radius: 999px;
       background: var(--surface);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -939,7 +943,7 @@
     }
     .lang-switch a:hover { color: var(--accent-deep); background: var(--surface-2); }
     .lang-switch a.is-active { background: var(--accent-soft-2); color: var(--accent-deep); }
-    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 10px; }
+    .lang-switch .lang-sep { color: var(--ink-3); opacity: 0.5; font-size: 11px; }
 
     @media (max-width: 640px) {
       /* nav + language switch share the second row, so the brand and phone stay on one line */
@@ -977,11 +981,11 @@
       .lang-switch { font-size: 12px; }
       .lang-switch a { height: auto; padding: 3px 4px; border-radius: 6px; }
       .lang-switch a.is-active { background: transparent; color: var(--accent-deep); }
-      .nav-cta { font-size: 11.5px; padding: 6px 10px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 6px 10px; }
     }
 
     @media (max-width: 400px) {
-      .nav-cta { font-size: 11px; padding: 5px 9px; }
+      .nav-cta { font-weight: 700; font-size: 12px; padding: 5px 9px; }
       .brand { gap: 6px; }
     }
 
@@ -992,7 +996,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-logo"><img src="images/logo-sprc.png" alt="SAMPO CHEMICAL IND. CO., LTD. logo" width="106" height="32" /></span>
+        <span class="brand-logo"><img src="images/logo-sprc.png" alt="SAMPO CHEMICAL IND. CO., LTD. logo" width="1200" height="810" /></span>
         <span class="brand-text">
           <span>SAMPO CHEMICAL</span>
           <small>SAMPO CHEMICAL IND. CO., LTD.</small>
@@ -1517,7 +1521,7 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="images/logo-sprc.png" alt="SAMPO CHEMICAL IND. CO., LTD. logo" />
+        <img src="images/logo-sprc.png" alt="SAMPO CHEMICAL IND. CO., LTD. logo" width="1200" height="810" />
         <strong>SAMPO CHEMICAL IND. CO., LTD.</strong>
       </div>
       <div>CEO: Hong-kyu Lee &nbsp;|&nbsp; 41 Namdongdong-ro 64beon-gil, Namdong-gu, Incheon, Korea (Namdong Industrial Complex 152B 10L)</div>
